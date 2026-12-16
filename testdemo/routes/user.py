@@ -1,7 +1,8 @@
 from fastapi import FastAPI,APIRouter, Depends, HTTPException
 from typing import List
 from sqlalchemy.orm import Session
-import models, testdemo.schemas as schemas
+import testdemo.models as models
+import testdemo.schemas as schemas
 from testdemo.database import SessionLocal,engine, Base
 router = APIRouter()
 
@@ -11,6 +12,10 @@ def get_db():
       db = SessionLocal()
       try:
             yield db
+      except Exception:
+            db.rollback()
+      else:
+            db.commit()
       finally:
             db.close()
 
