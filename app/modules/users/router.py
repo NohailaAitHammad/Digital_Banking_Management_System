@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status, Query
 from.service import UserService
 from .dependencies import get_user_service
 from .schemas import UserResponse, UserCreate, UserUpdate
@@ -7,6 +7,12 @@ router = APIRouter(
       prefix="/users",
       tags=['Users']
 )
+
+@router.get("/search", status_code=200, response_model=list[UserResponse])
+def search_users(
+      query : str = Query(..., min_length=2),
+      service : UserService = Depends(get_user_service)):
+      return service.search_users(query)
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
 def create_user(user_data : UserCreate, role_name: str = "CLIENT", service : UserService = Depends(get_user_service)):
@@ -36,4 +42,8 @@ def block_user(user_id, service : UserService = Depends(get_user_service)):
 @router.get('/unblock/{user_id}', status_code=200)
 def unblock_user(user_id, service : UserService = Depends(get_user_service)):
       return service.unblock_user(user_id)
+
+
+
+
 

@@ -31,5 +31,5 @@ class UserService(BaseService[User]):
             pass
 
       @abstractmethod
-      def search_users(self, query: list) -> list[UserResponse]:
+      def search_users(self, query: str) -> list[UserResponse]:
             pass

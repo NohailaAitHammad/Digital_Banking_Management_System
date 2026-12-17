@@ -101,5 +101,9 @@ class UserServiceImpl(UserService):
             return [UserMapper.to_response(user) for user in users]
 
       def search_users(self, query):
-            return super().search_users(query)
+            users = self.repository.search_users(query)
+
+            return [
+                  UserMapper.to_response(user) for user in users
+            ]
       

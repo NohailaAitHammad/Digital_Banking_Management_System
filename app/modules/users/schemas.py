@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict, Field, EmailStr
 from .models import StatusUser
+from app.modules.roles.schemas import RoleResponse
 
 class UserBase(BaseModel):
       first_name : str 
@@ -19,5 +20,6 @@ class UserResponse(UserBase):
       id : int
       status : StatusUser
       role_id: int
+      role : RoleResponse
       model_config = ConfigDict(from_attributes=True)
 

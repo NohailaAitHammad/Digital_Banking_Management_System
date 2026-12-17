@@ -1,6 +1,6 @@
 from typing import TypeVar, Generic, Type
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 T = TypeVar("T")
 
@@ -11,11 +11,14 @@ class BaseRepository(Generic[T]):
             self.session = session
 
       def get_by_id(self, entity_id:int):
-            statement = select(self.model).where(self.model.id == entity_id)
+            statement = (select(self.model)
+                        .where(self.model.id == entity_id))
             return self.session.scalar(statement)
 
       def get_all(self):
-            statement = select(self.model)
+            statement =(
+                  select(self.model)
+                        )
             return self.session.scalars(statement).all()
 
       def create(self, entity : T):
