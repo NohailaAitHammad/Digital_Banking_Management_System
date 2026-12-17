@@ -1,0 +1,105 @@
+from .schemas import UserResponse, UserUpdate, UserCreate
+from .repository import UserRepository
+from .mapper import UserMapper
+from .service import UserService
+from .exceptions import EmailAlreadyExistsException, UserNotFoundException, EmailNotEixts
+from .models import StatusUser
+from app.core.security import hash_password
+from app.modules.roles.service_impl import RoleServiceImpl
+from app.modules.roles.service import RoleService
+
+class UserServiceImpl(UserService):
+
+      def __init__(self, repository : UserRepository, service : RoleService):
+            self.repository = repository
+            self.service = service
+
+      def create_user(self, user_data, role_name):
+            user = self.repository.get_by_email(user_data.email)
+
+            if user:
+                  raise EmailAlreadyExistsException()
+
+            hashed_password = hash_password(user_data.password)
+
+            status = StatusUser.ACTIF
+
+            role = self.service.get_role_by_name(role_name)
+
+            user = UserMapper.to_model(
+                  user_data=user_data,
+                  hashed_password=hashed_password,
+                  status=status,
+                  role_id=role.id
+            )
+            self.repository.create(user)
+
+            self.repository.session.commit()
+
+            return UserMapper.to_response(user)
+
+      def get_by_id(self, user_id) -> UserResponse:
+            user= self.repository.get_by_id(user_id)
+
+            if user is None:
+                  raise UserNotFoundException()
+            return UserMapper.to_response(user)
+            
+
+      def get_user_by_email(self, email):
+            user= self.repository.get_by_email(email)
+            
+            if user is None:
+                  raise UserNotFoundException()
+            return UserMapper.to_response(user)
+      
+
+      def update_user(self,user_id, user_data):
+            user = self.repository.get_by_id(user_id)
+            email_check = self.repository.get_by_email(user_data.email)
+
+            if user is None:
+                  raise UserNotFoundException()
+            # if email_check is None:
+            #       raise EmailNotEixts()
+
+            UserMapper.update_model(user, user_data)
+
+            self.repository.update(user)
+
+            self.repository.session.commit()
+
+            return UserMapper.to_response(user)
+
+
+      def block_user(self, user_id : int):
+            user = self.repository.get_by_id(int(user_id))
+
+            if  user is None:
+                  raise UserNotFoundException()
+            user.status = StatusUser.BLOQUE
+            self.repository.update(user)
+            self.repository.session.commit()
+            return UserMapper.to_response(user)
+      
+      
+      def unblock_user(self, user_id : int):
+            user = self.repository.get_by_id(int(user_id))
+
+            if user is None:
+                  raise UserNotFoundException()
+
+            user.status = StatusUser.ACTIF
+
+            self.repository.update(user)
+            self.repository.session.commit()
+
+            return UserMapper.to_response(user)
+
+      def get_all_users(self):
+            users = self.repository.get_all()
+            return [UserMapper.to_response(user) for user in users]
+
+      def search_users(self, query):
+            return super().search_users(query)
+      

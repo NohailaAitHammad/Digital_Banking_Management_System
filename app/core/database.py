@@ -17,6 +17,7 @@ def get_db():
             yield db
       except Exception:
             db.rollback()
+            raise
       else:
             db.commit()
       finally:

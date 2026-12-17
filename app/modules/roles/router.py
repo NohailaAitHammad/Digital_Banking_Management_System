@@ -8,6 +8,7 @@ router = APIRouter(
       tags=['Roles']
 )
 
+
 @router.post("/", status_code=status.HTTP_201_CREATED)
 def create_route(
       role_data : RoleCreate,
@@ -26,7 +27,8 @@ def get_roles(
 @router.get("/{role_id}", response_model=RoleResponse, status_code=status.HTTP_200_OK)
 
 def get_role(role_id : int, service : RoleService = Depends(get_role_service)):
-      return service.get_role_by_id(role_id)
+
+      return service.get_by_id(role_id)
 
 @router.get("/name/{name}", response_model=RoleResponse, status_code=status.HTTP_200_OK)
 

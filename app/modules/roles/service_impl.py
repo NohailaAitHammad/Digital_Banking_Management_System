@@ -4,7 +4,7 @@ from .service import RoleService
 from .repository import RoleRepository
 from .schemas import RoleCreate, RoleResponse
 from .mapper import RoleMapper
-from .exceptions import RoleNotFoundException
+from .exceptions import RoleNotFoundException, RoleAlreadyExistsException
 
 class RoleServiceImpl(RoleService):
 
@@ -17,7 +17,7 @@ class RoleServiceImpl(RoleService):
             role = RoleMapper.to_model(role_data)
             try:
                   #ajouter le role a la session
-                  self.repository.add(role)
+                  self.repository.create(role)
 
                   #valider la transaction
                   self.repository.session.commit()
@@ -33,22 +33,18 @@ class RoleServiceImpl(RoleService):
                   raise
 
 
-      def get_role_by_id(self, role_id : int) -> RoleResponse:
+      def get_by_id(self, role_id : int) -> RoleResponse:
             role =  self.repository.get_by_id(role_id)
-
-
             if role is None:
-                  print("Déclenchement de RoleNotFoundException")
                   raise RoleNotFoundException(role_id)
 
             return RoleMapper.to_response(role)
 
-      def get_role_by_name(self, name : str) -> RoleResponse:
+      def get_role_by_name(self, name: str) -> RoleResponse:
                   role =  self.repository.get_by_name(name)
                   
                   if role is None:
                         raise RoleNotFoundException(name)
-                  
                   return RoleMapper.to_response(role)
 
 
