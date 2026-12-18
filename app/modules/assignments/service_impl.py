@@ -7,8 +7,8 @@ from app.modules.users.service import UserService
 from app.modules.roles.models import RoleName
 from app.modules.users.models import StatusUser
 
-from .exceptions import RoleNotAutorized, UserNotActiveException, AssignmentAreadyExist,AssignmentNotFound
-
+from .exceptions import AssignmentAlreadyExistsException, AssignmentNotFoundException, RoleNotAuthorizedException
+from app.modules.users.exceptions import UserNotActiveException
 from datetime import datetime, timezone
 
 class AssignmentServiceImpl(AssignmentService):
@@ -23,10 +23,10 @@ class AssignmentServiceImpl(AssignmentService):
             gestionnaire = self.user_service.get_by_id(data.gestionnaire_id)
 
             if client.role.name != RoleName.CLIENT:
-                  raise RoleNotAutorized()
+                  raise RoleNotAuthorizedException()
 
             if gestionnaire.role.name != RoleName.GESTIONNAIRE:
-                  raise RoleNotAutorized()
+                  raise RoleNotAuthorizedException()
 
             if client.status != StatusUser.ACTIF:
                   raise UserNotActiveException()
@@ -37,7 +37,7 @@ class AssignmentServiceImpl(AssignmentService):
             assignment = self.repository.get_active__by_client_id(data.client_id)
 
             if assignment:
-                  raise AssignmentAreadyExist()
+                  raise AssignmentAlreadyExistsException()
             
             new_assignment = AssignmentMapper.to_model(data)
 
@@ -53,7 +53,7 @@ class AssignmentServiceImpl(AssignmentService):
             assignment = self.repository.get_by_id(assignment_id)
 
             if assignment is None:
-                  raise AssignmentNotFound()
+                  raise AssignmentNotFoundException(assignment_id)
             
             return AssignmentMapper.to_response(assignment)
 
@@ -82,14 +82,15 @@ class AssignmentServiceImpl(AssignmentService):
             return [
                   AssignmentMapper.to_response(assig)
                   for assig in assignments]
-      
+
+            
 
       def reassign_client(self, client_id: int, new_gestionnaire_id : int) -> AssignmentResponse:
 
             client = self.user_service.get_by_id(client_id)
 
             if client.role.name != RoleName.CLIENT:
-                  raise RoleNotAutorized()
+                  raise RoleNotAuthorizedException()
 
             if client.status != StatusUser.ACTIF:
                   raise UserNotActiveException()
@@ -97,17 +98,17 @@ class AssignmentServiceImpl(AssignmentService):
             curent_affectaction = self.repository.get_active__by_client_id(client_id)
 
             if curent_affectaction is None:
-                  raise AssignmentNotFound()
+                  raise AssignmentNotFoundException(None)
             
             new_gestionnaire =  self.user_service.get_by_id(new_gestionnaire_id)
 
             if new_gestionnaire.role.name != RoleName.GESTIONNAIRE:
-                  raise RoleNotAutorized()
+                  raise RoleNotAuthorizedException()
 
             if new_gestionnaire.status != StatusUser.ACTIF:
                   raise UserNotActiveException()
             if curent_affectaction.gestionnaire_id == new_gestionnaire_id:
-                  raise AssignmentAreadyExist()
+                  raise AssignmentAlreadyExistsException()
 
             curent_affectaction.date_fin = datetime.now(timezone.utc)
 

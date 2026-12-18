@@ -4,7 +4,7 @@ from .service import RoleService
 from .repository import RoleRepository
 from .schemas import RoleCreate, RoleResponse
 from .mapper import RoleMapper
-from .exceptions import RoleNotFoundException, RoleAlreadyExistsException
+from .exceptions import RoleNotFoundException, RoleAlreadyExistsException, RoleNameNotFoundException
 
 class RoleServiceImpl(RoleService):
 
@@ -44,7 +44,7 @@ class RoleServiceImpl(RoleService):
                   role =  self.repository.get_by_name(name)
                   
                   if role is None:
-                        raise RoleNotFoundException(name)
+                        raise RoleNameNotFoundException(name)
                   return RoleMapper.to_response(role)
 
 

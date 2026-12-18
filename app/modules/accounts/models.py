@@ -85,3 +85,25 @@ class Compte(Base):
             "User",
             back_populates="comptes"
       )
+
+      depots: Mapped[list["Depot"]] = relationship(
+      "Depot",
+      back_populates="compte",
+      )
+
+      retraits: Mapped[list["Retrait"]] = relationship(
+      "Retrait",
+      back_populates="compte",
+      )
+
+      virements_sortants: Mapped[list["Virement"]] = relationship(
+      "Virement",
+      foreign_keys="Virement.id_compte_source",
+      back_populates="compte_source",
+      )
+
+      virements_entrants: Mapped[list["Virement"]] = relationship(
+      "Virement",
+      foreign_keys="Virement.id_compte_destination",
+      back_populates="compte_destination",
+      )

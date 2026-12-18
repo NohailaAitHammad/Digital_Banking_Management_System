@@ -16,8 +16,9 @@ from .exceptions import (
 from app.modules.users.service import UserService
 from app.modules.users.models import StatusUser
 from app.modules.roles.models import RoleName
-from app.modules.assignments.exceptions import RoleNotAutorized, UserNotActiveException
-
+from app.modules.assignments.exceptions import RoleNotAuthorizedException, AssignmentNotFoundException, AssignmentAlreadyExistsException
+from  app.modules.roles.exceptions import RoleNotFoundException
+from  app.modules.users.exceptions import UserNotActiveException
 class CompteServiceImpl(CompteService):
 
       def __init__(
@@ -36,7 +37,7 @@ class CompteServiceImpl(CompteService):
             user = self.user_service.get_by_id(compte_data.id_user)
 
             if user.role.name != RoleName.CLIENT:
-                  raise RoleNotAutorized()
+                  raise RoleNotAuthorizedException()
 
             if user.status != StatusUser.ACTIF:
                   raise UserNotActiveException()
@@ -69,7 +70,7 @@ class CompteServiceImpl(CompteService):
             compte = self.repository.get_by_id(compte_id)
 
             if compte is None:
-                  raise CompteNotFoundException()
+                  raise CompteNotFoundException(compte_id)
 
             return CompteMapper.to_response(compte)
 
@@ -81,7 +82,7 @@ class CompteServiceImpl(CompteService):
             compte = self.repository.get_by_numero(numero_compte)
 
             if compte is None:
-                  raise CompteNotFoundException()
+                  raise CompteNotFoundException(None)
 
             return CompteMapper.to_response(compte)
 
@@ -127,7 +128,7 @@ class CompteServiceImpl(CompteService):
             compte = self.repository.get_by_id(compte_id)
 
             if compte is None:
-                  raise CompteNotFoundException()
+                  raise CompteNotFoundException(compte_id)
 
             compte.statut = StatutCompte.ACTIF
 

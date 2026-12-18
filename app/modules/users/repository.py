@@ -32,7 +32,7 @@ class UserRepository(BaseRepository[User]):
             or_(
                   User.first_name.ilike(f"%{query}%"),
                   User.last_name.ilike(f"%{query}%"),
-                  User.email.ilike(f"%{query}%")
+                  User.email.ilike(f"%{query}%"),
             )
             ))
 

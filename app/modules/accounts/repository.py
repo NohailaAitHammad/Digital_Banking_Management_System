@@ -46,3 +46,12 @@ class CompteRepository(BaseRepository[Compte]):
             statement = select(Compte)
 
             return self.session.scalars(statement).all()
+
+      def get_by_id_for_update(self, compte_id: int) -> Compte | None:
+            statement = (
+                  select(Compte)
+                  .where(Compte.id == compte_id)
+                  .with_for_update()
+            )
+
+            return self.session.scalar(statement)

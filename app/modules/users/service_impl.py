@@ -2,10 +2,9 @@ from .schemas import UserResponse, UserUpdate, UserCreate
 from .repository import UserRepository
 from .mapper import UserMapper
 from .service import UserService
-from .exceptions import EmailAlreadyExistsException, UserNotFoundException, EmailNotEixts
+from .exceptions import UserNotFoundException, UserNotActiveException, UserAlreadyExistsException, UserEmailNotFoundException
 from .models import StatusUser
 from app.core.security import hash_password
-from app.modules.roles.service_impl import RoleServiceImpl
 from app.modules.roles.service import RoleService
 
 class UserServiceImpl(UserService):
@@ -14,11 +13,11 @@ class UserServiceImpl(UserService):
             self.repository = repository
             self.service = service
 
-      def create_user(self, user_data, role_name):
+      def create_user(self, user_data : UserCreate, role_name):
             user = self.repository.get_by_email(user_data.email)
 
             if user:
-                  raise EmailAlreadyExistsException()
+                  raise UserAlreadyExistsException(user_data.email)
 
             hashed_password = hash_password(user_data.password)
 
@@ -42,7 +41,7 @@ class UserServiceImpl(UserService):
             user= self.repository.get_by_id(user_id)
 
             if user is None:
-                  raise UserNotFoundException()
+                  raise UserNotFoundException(user_id)
             return UserMapper.to_response(user)
             
 
@@ -50,7 +49,7 @@ class UserServiceImpl(UserService):
             user= self.repository.get_by_email(email)
             
             if user is None:
-                  raise UserNotFoundException()
+                  raise UserEmailNotFoundException(email)
             return UserMapper.to_response(user)
       
 
@@ -59,9 +58,9 @@ class UserServiceImpl(UserService):
             email_check = self.repository.get_by_email(user_data.email)
 
             if user is None:
-                  raise UserNotFoundException()
+                  raise UserNotFoundException(user_id)
             # if email_check is None:
-            #       raise EmailNotEixts()
+            #       raise UserEmailNotFoundException(email_check.email)
 
             UserMapper.update_model(user, user_data)
 
@@ -106,4 +105,3 @@ class UserServiceImpl(UserService):
             return [
                   UserMapper.to_response(user) for user in users
             ]
-      
