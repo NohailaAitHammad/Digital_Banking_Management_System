@@ -50,3 +50,8 @@ class User(Base):
             "Assignment",
             back_populates="gestionnaire",
             foreign_keys="Assignment.gestionnaire_id")
+
+      comptes: Mapped[list["Compte"]] = relationship(
+            "Compte",
+            back_populates="user"
+            )
