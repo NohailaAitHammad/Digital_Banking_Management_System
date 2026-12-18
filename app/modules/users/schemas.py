@@ -19,7 +19,7 @@ class UserUpdate(UserBase):
 class UserResponse(UserBase):
       id : int
       status : StatusUser
-      role_id: int
+      # role_id: int
       role : RoleResponse
       model_config = ConfigDict(from_attributes=True)
 

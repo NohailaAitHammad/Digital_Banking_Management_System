@@ -12,9 +12,17 @@ class UserRepository(BaseRepository[User]):
       def get_by_email(self, email:str):
             statement = (
                   select(User)
-                        .option(selectinload(User.role))
+                        .options(selectinload(User.role))
                         .where(User.email == email)
                   )
+            return self.session.scalar(statement)
+
+      def get_by_id(self, client_id):
+            statement = (
+                        select(User)
+                        .options(selectinload(User.role))
+                        .where(User.id == client_id)
+            )
             return self.session.scalar(statement)
 
       def search_users(self, query : str) -> list[User]:

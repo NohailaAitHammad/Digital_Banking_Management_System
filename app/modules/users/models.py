@@ -42,5 +42,11 @@ class User(Base):
 
       role : Mapped["Role"] = relationship(back_populates='users')
 
+      client_assignments : Mapped[list["Assignment"]] = relationship(
+            "Assignment",
+            back_populates="client", foreign_keys="Assignment.client_id")
 
-
+      gestionnaire_assignments: Mapped[list["Assignment"]] = relationship(
+            "Assignment",
+            back_populates="gestionnaire",
+            foreign_keys="Assignment.gestionnaire_id")

@@ -15,7 +15,7 @@ def search_users(
       return service.search_users(query)
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
-def create_user(user_data : UserCreate, role_name: str = "CLIENT", service : UserService = Depends(get_user_service)):
+def create_user(user_data : UserCreate, role_name: str = "GESTIONNAIRE", service : UserService = Depends(get_user_service)):
       return service.create_user(user_data, role_name)
 
 @router.get("/{user_id}", status_code=200)
