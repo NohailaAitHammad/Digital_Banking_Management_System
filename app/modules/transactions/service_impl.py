@@ -34,7 +34,9 @@ from .exceptions import (
 from app.modules.users.exceptions import (UserNotActiveException)
 from app.modules.accounts.exceptions import (CompteNotFoundException, CompteBlockedException)
 from app.core.pagination import PaginationParams
+from app.core.logger import get_logger
 
+logger = get_logger(__name__)
 
 class TransactionServiceImpl(TransactionService):
 
@@ -115,6 +117,8 @@ class TransactionServiceImpl(TransactionService):
       ) -> TransactionResponse:
 
             try:
+                  logger.info("Starting deposit operation")
+
                   self._validate_montant(depot_data.montant)
 
                   compte = self._get_compte_for_update(
@@ -142,9 +146,14 @@ class TransactionServiceImpl(TransactionService):
 
                   self.repository.session.commit()
 
+                  logger.info("Deposit completed successfully")
+
                   return TransactionMapper.to_response(transaction)
 
             except Exception:
+
+                  logger.exception("Failed depot")
+
                   self.repository.session.rollback()
                   raise
 
@@ -158,6 +167,7 @@ class TransactionServiceImpl(TransactionService):
       ) -> TransactionResponse:
 
             try:
+                  logger.info("Starting retrait operation")
                   self._validate_montant(retrait_data.montant)
 
                   compte = self._get_compte_for_update(
@@ -207,10 +217,12 @@ class TransactionServiceImpl(TransactionService):
                   self.repository.create_retrait(retrait)
 
                   self.repository.session.commit()
+                  logger.info("Retrait completed successfully")
 
                   return TransactionMapper.to_response(transaction)
 
             except Exception:
+                  logger.exception("Failed  retrait")
                   self.repository.session.rollback()
                   raise
 
@@ -224,6 +236,7 @@ class TransactionServiceImpl(TransactionService):
       ) -> TransactionResponse:
 
             try:
+                  logger.info("Starting virement operation")
                   self._validate_montant(virement_data.montant)
 
                   if (
@@ -277,9 +290,14 @@ class TransactionServiceImpl(TransactionService):
 
                   self.repository.session.commit()
 
+                  logger.info("Virement completed successfully")
+
                   return TransactionMapper.to_response(transaction)
 
             except Exception:
+                  
+                  logger.exception("Failed virement")
+
                   self.repository.session.rollback()
                   raise
 

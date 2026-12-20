@@ -3,3 +3,4 @@ READMEcopy.md
 .venv/
 .pytest_cache/
 __pycache__/
+logs/

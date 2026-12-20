@@ -5,7 +5,7 @@ from app.modules.assignments.router import router as assignment_router
 from app.modules.accounts.router import router as compte_router
 from app.modules.transactions.router import router as transaction_router
 from app.core.exceptions import AppException
-from app.core.exception_handlers import app_exception_handler
+from app.core.exception_handlers import app_exception_handler, unexpected_exception_handler
 from app.modules.roles.exceptions import RoleNotFoundException, RoleAlreadyExistsException
 import  app.models
 app = FastAPI(title="Digital Banking Management System")
@@ -20,5 +20,10 @@ app.include_router(transaction_router)
 app.add_exception_handler(
       AppException,
       app_exception_handler
+)
+
+app.add_exception_handler(
+      AppException,
+      unexpected_exception_handler
 )
 

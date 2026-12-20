@@ -7,6 +7,9 @@ from .models import StatusUser
 from app.core.security import hash_password
 from app.modules.roles.service import RoleService
 from app.core.pagination import PaginationParams
+from app.core.logger import get_logger
+
+logger = get_logger(__name__)
 
 class UserServiceImpl(UserService):
 
@@ -15,9 +18,12 @@ class UserServiceImpl(UserService):
             self.service = service
 
       def create_user(self, user_data : UserCreate, role_name):
+            logger.info("Starting user creation")
+
             user = self.repository.get_by_email(user_data.email)
 
             if user:
+                  logger.exception("Failed to create user")
                   raise UserAlreadyExistsException(user_data.email)
 
             hashed_password = hash_password(user_data.password)
@@ -35,6 +41,8 @@ class UserServiceImpl(UserService):
             self.repository.create(user)
 
             self.repository.session.commit()
+
+            logger.info("User created successfully. ID: %s", user.id)
 
             return UserMapper.to_response(user)
 
@@ -101,7 +109,7 @@ class UserServiceImpl(UserService):
             totals = self.repository.count_all()
 
             items=  [UserMapper.to_response(user) for user in users]
-            
+
             return {
                   "items" : items,
                   "total" : totals,
