@@ -5,7 +5,7 @@ from sqlalchemy import select
 from .models import Compte, TypeCompte, StatutCompte
 
 from app.core.repositories.base_repository import BaseRepository
-
+from app.core.pagination import PaginationParams
 
 class CompteRepository(BaseRepository[Compte]):
 
@@ -41,9 +41,14 @@ class CompteRepository(BaseRepository[Compte]):
 
             return self.session.scalar(statement)
 
-      def get_all(self) -> list[Compte]:
+      def get_all(self,  pagination : PaginationParams) -> list[Compte]:
 
             statement = select(Compte)
+            if pagination:
+                  statement = (select(Compte)
+                              .offset(pagination.offset)
+                              .limit(pagination.size)
+                        )
 
             return self.session.scalars(statement).all()
 

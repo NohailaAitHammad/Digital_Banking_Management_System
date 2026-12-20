@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, status
 from .schemas import CompteCreate, CompteResponse
 from .dependencies import get_compte_service
 from .service import CompteService
-
+from app.core.pagination import PaginationParams
 
 router = APIRouter(
       prefix="/comptes",
@@ -29,9 +29,9 @@ def create_compte(
       response_model=list[CompteResponse]
 )
 def get_all_comptes(
-      service: CompteService = Depends(get_compte_service)
+      service: CompteService = Depends(get_compte_service),  pagination : PaginationParams = Depends()
 ):
-      return service.get_all_comptes()
+      return service.get_all_comptes(pagination)
 
 
 @router.get(

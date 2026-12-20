@@ -19,6 +19,8 @@ from app.modules.roles.models import RoleName
 from app.modules.assignments.exceptions import RoleNotAuthorizedException, AssignmentNotFoundException, AssignmentAlreadyExistsException
 from  app.modules.roles.exceptions import RoleNotFoundException
 from  app.modules.users.exceptions import UserNotActiveException
+from app.core.pagination import PaginationParams
+
 class CompteServiceImpl(CompteService):
 
       def __init__(
@@ -100,14 +102,22 @@ class CompteServiceImpl(CompteService):
                   for compte in comptes
             ]
 
-      def get_all_comptes(self) -> list[CompteResponse]:
+      def get_all_comptes(self,  pagination : PaginationParams) -> list[CompteResponse]:
 
-            comptes = self.repository.get_all()
+            comptes = self.repository.get_all(pagination)
+            total = self.repository.count_all()
 
-            return [
+            items =  [
                   CompteMapper.to_response(compte)
                   for compte in comptes
             ]
+            return {
+                  "items" : items,
+                  "total" : total,
+                  "page" : pagination.page,
+                  "size" : pagination.size,
+                  "total_pages" : (total + pagination.size -1) // pagination.size
+            }
 
       def block_compte(self, compte_id: int) -> CompteResponse:
 

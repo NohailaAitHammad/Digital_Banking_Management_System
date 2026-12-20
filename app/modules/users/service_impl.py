@@ -6,6 +6,7 @@ from .exceptions import UserNotFoundException, UserNotActiveException, UserAlrea
 from .models import StatusUser
 from app.core.security import hash_password
 from app.modules.roles.service import RoleService
+from app.core.pagination import PaginationParams
 
 class UserServiceImpl(UserService):
 
@@ -95,9 +96,19 @@ class UserServiceImpl(UserService):
 
             return UserMapper.to_response(user)
 
-      def get_all_users(self):
-            users = self.repository.get_all()
-            return [UserMapper.to_response(user) for user in users]
+      def get_all_users(self, pagination :PaginationParams ):
+            users = self.repository.get_all(pagination)
+            totals = self.repository.count_all()
+
+            items=  [UserMapper.to_response(user) for user in users]
+            
+            return {
+                  "items" : items,
+                  "total" : totals,
+                  "page" : pagination.page,
+                  "size" : pagination.size,
+                  "total_pages" : (totals + pagination.size -1) // pagination.size
+            }
 
       def search_users(self, query):
             users = self.repository.search_users(query)

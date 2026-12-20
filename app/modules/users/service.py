@@ -2,6 +2,7 @@ from .schemas import UserResponse, UserCreate,UserUpdate
 from abc import abstractmethod
 from app.core.service.base_service import BaseService
 from .models import User
+from app.core.pagination import PaginationParams
 
 
 class UserService(BaseService[User]):
@@ -15,7 +16,7 @@ class UserService(BaseService[User]):
             pass
 
       @abstractmethod
-      def get_all_users(self) -> list[UserResponse]:
+      def get_all_users(self, pagination :PaginationParams) -> list[UserResponse]:
             pass
 
       @abstractmethod

@@ -33,7 +33,7 @@ from .exceptions import (
 
 from app.modules.users.exceptions import (UserNotActiveException)
 from app.modules.accounts.exceptions import (CompteNotFoundException, CompteBlockedException)
-
+from app.core.pagination import PaginationParams
 
 
 class TransactionServiceImpl(TransactionService):
@@ -288,6 +288,7 @@ class TransactionServiceImpl(TransactionService):
       def get_history_by_compte(
             self,
             id_compte: int,
+            pagination : PaginationParams
       ) -> list[TransactionResponse]:
 
             compte = self.compte_repository.get_by_id(id_compte)
@@ -296,10 +297,19 @@ class TransactionServiceImpl(TransactionService):
                   raise CompteNotFoundException()
 
             transactions = self.repository.get_history_by_compte(
-                  id_compte
+                  id_compte, pagination
             )
+            total = self.repository.count_all()
 
-            return [
+
+            items =[
                   TransactionMapper.to_response(transaction)
                   for transaction in transactions
             ]
+            return {
+                  "items" : items,
+                  "total" : total,
+                  "page" : pagination.page,
+                  "size" : pagination.size,
+                  "total_pages" : (total + pagination.size -1) // pagination.size
+            }

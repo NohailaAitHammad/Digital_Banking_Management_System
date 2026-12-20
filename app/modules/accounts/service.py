@@ -2,7 +2,7 @@
 from abc import ABC, abstractmethod
 
 from .schemas import CompteCreate, CompteResponse
-
+from app.core.pagination import PaginationParams
 
 class CompteService(ABC):
 
@@ -23,7 +23,7 @@ class CompteService(ABC):
             pass
 
       @abstractmethod
-      def get_all_comptes(self) -> list[CompteResponse]:
+      def get_all_comptes(self,  pagination : PaginationParams) -> list[CompteResponse]:
             pass
 
       @abstractmethod

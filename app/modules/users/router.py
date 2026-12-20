@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, status, Query
 from.service import UserService
 from .dependencies import get_user_service
 from .schemas import UserResponse, UserCreate, UserUpdate
+from app.core.pagination import PaginationParams
 
 router = APIRouter(
       prefix="/users",
@@ -27,8 +28,8 @@ def get_user_by_email(email : str, service : UserService = Depends(get_user_serv
       return service.get_user_by_email(email)
 
 @router.get("/", status_code=200)
-def get_all_users(service:UserService = Depends(get_user_service)):
-      return service.get_all_users()
+def get_all_users(service:UserService = Depends(get_user_service), pagination : PaginationParams = Depends()):
+      return service.get_all_users(pagination)
 
 
 @router.put('/{user_id}', status_code=200)

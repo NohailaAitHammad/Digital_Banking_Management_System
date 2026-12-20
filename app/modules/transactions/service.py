@@ -8,7 +8,7 @@ from .schemas import (
       VirementCreate,
       TransactionResponse,
 )
-
+from app.core.pagination import PaginationParams
 
 class TransactionService(ABC):
 
@@ -36,6 +36,6 @@ class TransactionService(ABC):
       @abstractmethod
       def get_history_by_compte(
             self,
-            id_compte: int,
+            id_compte: int, pagination : PaginationParams
       ) -> list[TransactionResponse]:
             pass

@@ -4,7 +4,7 @@ from sqlalchemy import select, or_
 from .models import Assignment
 from app.core.repositories.base_repository import BaseRepository
 from  app.models import User
-
+from app.core.pagination import PaginationParams
 
 
 class AssignmentRepository(BaseRepository[Assignment]):
@@ -46,8 +46,12 @@ class AssignmentRepository(BaseRepository[Assignment]):
                   )
                   return self.session.scalars(statement).all()
 
-      def get_all(self):
-            statement = select(Assignment)
-            return self.session.scalars(statement).all()
+      def get_all(self,  pagination : PaginationParams | None = None):
 
-      
+            statement = select(Assignment)
+            if pagination: 
+                  statement = (select(Assignment)
+                              .offset(pagination.offset)
+                              .limit(pagination.size)
+                              )
+            return self.session.scalars(statement).all()

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.repositories.base_repository import BaseRepository
 from .models import Transaction, Depot, Retrait, Virement, TypeTransaction
-
+from app.core.pagination import PaginationParams
 
 class TransactionRepository(BaseRepository[Transaction]):
 
@@ -65,7 +65,7 @@ class TransactionRepository(BaseRepository[Transaction]):
 
             return self.session.scalar(statement)
 
-      def get_history_by_compte(self, id_compte: int) -> list[Transaction]:
+      def get_history_by_compte(self, id_compte: int,  pagination : PaginationParams|None = None) -> list[Transaction]:
 
             statement = (
                   select(Transaction)
@@ -80,5 +80,22 @@ class TransactionRepository(BaseRepository[Transaction]):
                   )
                   .order_by(Transaction.date.desc())
             )
+            if pagination:
+                  statement = (
+                                    select(Transaction)
+                                    .outerjoin(Depot, Depot.id_transaction == Transaction.id)
+                                    .outerjoin(Retrait, Retrait.id_transaction == Transaction.id)
+                                    .outerjoin(Virement, Virement.id_transaction == Transaction.id)
+                                    .where(
+                                    (Depot.id_compte == id_compte)
+                                    | (Retrait.id_compte == id_compte)
+                                    | (Virement.id_compte_source == id_compte)
+                                    | (Virement.id_compte_destination == id_compte)
+                                    )
+                                    .order_by(Transaction.date.desc())
+                                    .offset(pagination.offset)
+                                    .limit(pagination.size)
+                              )
+
 
             return self.session.scalars(statement).all()

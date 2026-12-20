@@ -9,6 +9,7 @@ from .schemas import (
       TransactionResponse,
 )
 
+from app.core.pagination import PaginationParams
 
 router = APIRouter(
       prefix="/transactions",
@@ -54,10 +55,10 @@ def effectuer_virement(
 
 @router.get(
       "/compte/{id_compte}/historique",
-      response_model=list[TransactionResponse],
 )
 def get_history_by_compte(
       id_compte: int,
       service: TransactionService = Depends(get_transaction_service),
+      pagination : PaginationParams = Depends()
 ):
-      return service.get_history_by_compte(id_compte)
+      return service.get_history_by_compte(id_compte, pagination)

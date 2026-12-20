@@ -5,6 +5,7 @@ from .repository import RoleRepository
 from .schemas import RoleCreate, RoleResponse
 from .mapper import RoleMapper
 from .exceptions import RoleNotFoundException, RoleAlreadyExistsException, RoleNameNotFoundException
+from app.core.pagination import PaginationParams
 
 class RoleServiceImpl(RoleService):
 
@@ -48,9 +49,19 @@ class RoleServiceImpl(RoleService):
                   return RoleMapper.to_response(role)
 
 
-      def get_all_roles(self) -> list[RoleResponse]:
-            roles = self.repository.get_all()
-            return [RoleMapper.to_response(role) for role in roles]
+      def get_all_roles(self, pagination : PaginationParams) -> list[RoleResponse]:
+            roles = self.repository.get_all(pagination)
+            total = self.repository.count_all()
+
+            items =  [RoleMapper.to_response(role) for role in roles]
+
+            return {
+                  "items" : items,
+                  "total" : total,
+                  "page" : pagination.page,
+                  "size" : pagination.size,
+                  "total_pages" : (total + pagination.size -1) // pagination.size
+            }
 
 
 

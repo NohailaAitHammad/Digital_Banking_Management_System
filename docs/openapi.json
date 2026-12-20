@@ -1,0 +1,1784 @@
+{
+      "openapi": "3.1.0",
+      "info": {
+            "title": "Digital Banking Management System",
+            "version": "0.1.0"
+      },
+      "paths": {
+            "/roles/": {
+                  "post": {
+                        "tags": [
+                              "Roles"
+                        ],
+                        "summary": "Create Route",
+                        "operationId": "create_route_roles__post",
+                        "requestBody": {
+                              "required": true,
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/RoleCreate"
+                                          }
+                                    }
+                              }
+                        },
+                        "responses": {
+                              "201": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  },
+                  "get": {
+                        "tags": [
+                              "Roles"
+                        ],
+                        "summary": "Get Roles",
+                        "operationId": "get_roles_roles__get",
+                        "parameters": [
+                              {
+                                    "name": "page",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "default": 1,
+                                          "title": "Page"
+                                    }
+                              },
+                              {
+                                    "name": "size",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "maximum": 100,
+                                          "minimum": 1,
+                                          "default": 10,
+                                          "title": "Size"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/roles/{role_id}": {
+                  "get": {
+                        "tags": [
+                              "Roles"
+                        ],
+                        "summary": "Get Role By Id",
+                        "operationId": "get_role_by_id_roles__role_id__get",
+                        "parameters": [
+                              {
+                                    "name": "role_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Role Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/RoleResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/roles/name/{name}": {
+                  "get": {
+                        "tags": [
+                              "Roles"
+                        ],
+                        "summary": "Get Role By Name",
+                        "operationId": "get_role_by_name_roles_name__name__get",
+                        "parameters": [
+                              {
+                                    "name": "name",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "string",
+                                          "title": "Name"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/RoleResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/users/search": {
+                  "get": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Search Users",
+                        "operationId": "search_users_users_search_get",
+                        "parameters": [
+                              {
+                                    "name": "query",
+                                    "in": "query",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "string",
+                                          "minLength": 2,
+                                          "title": "Query"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "type": "array",
+                                                      "items": {
+                                                            "$ref": "#/components/schemas/UserResponse"
+                                                      },
+                                                      "title": "Response Search Users Users Search Get"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/users/": {
+                  "post": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Create User",
+                        "operationId": "create_user_users__post",
+                        "parameters": [
+                              {
+                                    "name": "role_name",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "string",
+                                          "default": "GESTIONNAIRE",
+                                          "title": "Role Name"
+                                    }
+                              }
+                        ],
+                        "requestBody": {
+                              "required": true,
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/UserCreate"
+                                          }
+                                    }
+                              }
+                        },
+                        "responses": {
+                              "201": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  },
+                  "get": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Get All Users",
+                        "operationId": "get_all_users_users__get",
+                        "parameters": [
+                              {
+                                    "name": "page",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "default": 1,
+                                          "title": "Page"
+                                    }
+                              },
+                              {
+                                    "name": "size",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "maximum": 100,
+                                          "minimum": 1,
+                                          "default": 10,
+                                          "title": "Size"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/users/{user_id}": {
+                  "get": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Get User By Id",
+                        "operationId": "get_user_by_id_users__user_id__get",
+                        "parameters": [
+                              {
+                                    "name": "user_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "User Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  },
+                  "put": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Update User",
+                        "operationId": "update_user_users__user_id__put",
+                        "parameters": [
+                              {
+                                    "name": "user_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "User Id"
+                                    }
+                              }
+                        ],
+                        "requestBody": {
+                              "required": true,
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/UserUpdate"
+                                          }
+                                    }
+                              }
+                        },
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/users/email/{email}": {
+                  "get": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Get User By Email",
+                        "operationId": "get_user_by_email_users_email__email__get",
+                        "parameters": [
+                              {
+                                    "name": "email",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "string",
+                                          "title": "Email"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/users/block/{user_id}": {
+                  "get": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Block User",
+                        "operationId": "block_user_users_block__user_id__get",
+                        "parameters": [
+                              {
+                                    "name": "user_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "title": "User Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/users/unblock/{user_id}": {
+                  "get": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Unblock User",
+                        "operationId": "unblock_user_users_unblock__user_id__get",
+                        "parameters": [
+                              {
+                                    "name": "user_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "title": "User Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/assignments/": {
+                  "get": {
+                        "tags": [
+                              "Assignments"
+                        ],
+                        "summary": "Get All Assignments",
+                        "operationId": "get_all_assignments_assignments__get",
+                        "parameters": [
+                              {
+                                    "name": "page",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "default": 1,
+                                          "title": "Page"
+                                    }
+                              },
+                              {
+                                    "name": "size",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "maximum": 100,
+                                          "minimum": 1,
+                                          "default": 10,
+                                          "title": "Size"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  },
+                  "post": {
+                        "tags": [
+                              "Assignments"
+                        ],
+                        "summary": "Create Assignment",
+                        "operationId": "create_assignment_assignments__post",
+                        "requestBody": {
+                              "required": true,
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/AssignmentCreate"
+                                          }
+                                    }
+                              }
+                        },
+                        "responses": {
+                              "201": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/assignments/{assignment_id}": {
+                  "get": {
+                        "tags": [
+                              "Assignments"
+                        ],
+                        "summary": "Get By Assignment Id",
+                        "operationId": "get_by_assignment_id_assignments__assignment_id__get",
+                        "parameters": [
+                              {
+                                    "name": "assignment_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Assignment Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/assignments/client/{client_id}": {
+                  "get": {
+                        "tags": [
+                              "Assignments"
+                        ],
+                        "summary": "Get By Client Id",
+                        "operationId": "get_by_client_id_assignments_client__client_id__get",
+                        "parameters": [
+                              {
+                                    "name": "client_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Client Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/assignments/gestionnaire/{gestionnaire_id}": {
+                  "get": {
+                        "tags": [
+                              "Assignments"
+                        ],
+                        "summary": "Get By Getstionnaire Id",
+                        "operationId": "get_by_getstionnaire_id_assignments_gestionnaire__gestionnaire_id__get",
+                        "parameters": [
+                              {
+                                    "name": "gestionnaire_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Gestionnaire Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/assignments/reassign/{client_id}/{new_gestionnaire_id}": {
+                  "get": {
+                        "tags": [
+                              "Assignments"
+                        ],
+                        "summary": "Reassign Client",
+                        "operationId": "reassign_client_assignments_reassign__client_id___new_gestionnaire_id__get",
+                        "parameters": [
+                              {
+                                    "name": "client_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Client Id"
+                                    }
+                              },
+                              {
+                                    "name": "new_gestionnaire_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "New Gestionnaire Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/comptes/": {
+                  "post": {
+                        "tags": [
+                              "Comptes"
+                        ],
+                        "summary": "Create Compte",
+                        "operationId": "create_compte_comptes__post",
+                        "requestBody": {
+                              "required": true,
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/CompteCreate"
+                                          }
+                                    }
+                              }
+                        },
+                        "responses": {
+                              "201": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/CompteResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  },
+                  "get": {
+                        "tags": [
+                              "Comptes"
+                        ],
+                        "summary": "Get All Comptes",
+                        "operationId": "get_all_comptes_comptes__get",
+                        "parameters": [
+                              {
+                                    "name": "page",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "default": 1,
+                                          "title": "Page"
+                                    }
+                              },
+                              {
+                                    "name": "size",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "maximum": 100,
+                                          "minimum": 1,
+                                          "default": 10,
+                                          "title": "Size"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "type": "array",
+                                                      "items": {
+                                                            "$ref": "#/components/schemas/CompteResponse"
+                                                      },
+                                                      "title": "Response Get All Comptes Comptes  Get"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/comptes/numero/{numero_compte}": {
+                  "get": {
+                        "tags": [
+                              "Comptes"
+                        ],
+                        "summary": "Get Compte By Numero",
+                        "operationId": "get_compte_by_numero_comptes_numero__numero_compte__get",
+                        "parameters": [
+                              {
+                                    "name": "numero_compte",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "string",
+                                          "title": "Numero Compte"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/CompteResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/comptes/user/{user_id}": {
+                  "get": {
+                        "tags": [
+                              "Comptes"
+                        ],
+                        "summary": "Get Comptes By User",
+                        "operationId": "get_comptes_by_user_comptes_user__user_id__get",
+                        "parameters": [
+                              {
+                                    "name": "user_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "User Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "type": "array",
+                                                      "items": {
+                                                            "$ref": "#/components/schemas/CompteResponse"
+                                                      },
+                                                      "title": "Response Get Comptes By User Comptes User  User Id  Get"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/comptes/{compte_id}": {
+                  "get": {
+                        "tags": [
+                              "Comptes"
+                        ],
+                        "summary": "Get Compte By Id",
+                        "operationId": "get_compte_by_id_comptes__compte_id__get",
+                        "parameters": [
+                              {
+                                    "name": "compte_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Compte Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/CompteResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/comptes/{compte_id}/block": {
+                  "patch": {
+                        "tags": [
+                              "Comptes"
+                        ],
+                        "summary": "Block Compte",
+                        "operationId": "block_compte_comptes__compte_id__block_patch",
+                        "parameters": [
+                              {
+                                    "name": "compte_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Compte Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/CompteResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/comptes/{compte_id}/unblock": {
+                  "patch": {
+                        "tags": [
+                              "Comptes"
+                        ],
+                        "summary": "Unblock Compte",
+                        "operationId": "unblock_compte_comptes__compte_id__unblock_patch",
+                        "parameters": [
+                              {
+                                    "name": "compte_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Compte Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/CompteResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/transactions/depot": {
+                  "post": {
+                        "tags": [
+                              "Transactions"
+                        ],
+                        "summary": "Effectuer Depot",
+                        "operationId": "effectuer_depot_transactions_depot_post",
+                        "requestBody": {
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/DepotCreate"
+                                          }
+                                    }
+                              },
+                              "required": true
+                        },
+                        "responses": {
+                              "201": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/TransactionResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/transactions/retrait": {
+                  "post": {
+                        "tags": [
+                              "Transactions"
+                        ],
+                        "summary": "Effectuer Retrait",
+                        "operationId": "effectuer_retrait_transactions_retrait_post",
+                        "requestBody": {
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/RetraitCreate"
+                                          }
+                                    }
+                              },
+                              "required": true
+                        },
+                        "responses": {
+                              "201": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/TransactionResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/transactions/virement": {
+                  "post": {
+                        "tags": [
+                              "Transactions"
+                        ],
+                        "summary": "Effectuer Virement",
+                        "operationId": "effectuer_virement_transactions_virement_post",
+                        "requestBody": {
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/VirementCreate"
+                                          }
+                                    }
+                              },
+                              "required": true
+                        },
+                        "responses": {
+                              "201": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/TransactionResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/transactions/compte/{id_compte}/historique": {
+                  "get": {
+                        "tags": [
+                              "Transactions"
+                        ],
+                        "summary": "Get History By Compte",
+                        "operationId": "get_history_by_compte_transactions_compte__id_compte__historique_get",
+                        "parameters": [
+                              {
+                                    "name": "id_compte",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Id Compte"
+                                    }
+                              },
+                              {
+                                    "name": "page",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "default": 1,
+                                          "title": "Page"
+                                    }
+                              },
+                              {
+                                    "name": "size",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "type": "integer",
+                                          "maximum": 100,
+                                          "minimum": 1,
+                                          "default": 10,
+                                          "title": "Size"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {}
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            }
+      },
+      "components": {
+            "schemas": {
+                  "AssignmentCreate": {
+                        "properties": {
+                              "client_id": {
+                                    "type": "integer",
+                                    "title": "Client Id"
+                              },
+                              "gestionnaire_id": {
+                                    "type": "integer",
+                                    "title": "Gestionnaire Id"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "client_id",
+                              "gestionnaire_id"
+                        ],
+                        "title": "AssignmentCreate"
+                  },
+                  "CompteCreate": {
+                        "properties": {
+                              "type_compte": {
+                                    "$ref": "#/components/schemas/TypeCompte"
+                              },
+                              "id_user": {
+                                    "type": "integer",
+                                    "title": "Id User"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "type_compte",
+                              "id_user"
+                        ],
+                        "title": "CompteCreate"
+                  },
+                  "CompteResponse": {
+                        "properties": {
+                              "id": {
+                                    "type": "integer",
+                                    "title": "Id"
+                              },
+                              "numero_compte": {
+                                    "type": "string",
+                                    "title": "Numero Compte"
+                              },
+                              "solde": {
+                                    "type": "string",
+                                    "title": "Solde"
+                              },
+                              "type_compte": {
+                                    "$ref": "#/components/schemas/TypeCompte"
+                              },
+                              "statut": {
+                                    "$ref": "#/components/schemas/StatutCompte"
+                              },
+                              "date_ouverture": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "title": "Date Ouverture"
+                              },
+                              "id_user": {
+                                    "type": "integer",
+                                    "title": "Id User"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "id",
+                              "numero_compte",
+                              "solde",
+                              "type_compte",
+                              "statut",
+                              "date_ouverture",
+                              "id_user"
+                        ],
+                        "title": "CompteResponse"
+                  },
+                  "DepotCreate": {
+                        "properties": {
+                              "montant": {
+                                    "anyOf": [
+                                          {
+                                                "type": "number",
+                                                "exclusiveMinimum": 0
+                                          },
+                                          {
+                                                "type": "string"
+                                          }
+                                    ],
+                                    "title": "Montant"
+                              },
+                              "motif": {
+                                    "anyOf": [
+                                          {
+                                                "type": "string",
+                                                "maxLength": 255
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "title": "Motif"
+                              },
+                              "id_compte": {
+                                    "type": "integer",
+                                    "title": "Id Compte"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "montant",
+                              "id_compte"
+                        ],
+                        "title": "DepotCreate"
+                  },
+                  "HTTPValidationError": {
+                        "properties": {
+                              "detail": {
+                                    "items": {
+                                          "$ref": "#/components/schemas/ValidationError"
+                                    },
+                                    "type": "array",
+                                    "title": "Detail"
+                              }
+                        },
+                        "type": "object",
+                        "title": "HTTPValidationError"
+                  },
+                  "RetraitCreate": {
+                        "properties": {
+                              "montant": {
+                                    "anyOf": [
+                                          {
+                                                "type": "number",
+                                                "exclusiveMinimum": 0
+                                          },
+                                          {
+                                                "type": "string"
+                                          }
+                                    ],
+                                    "title": "Montant"
+                              },
+                              "motif": {
+                                    "anyOf": [
+                                          {
+                                                "type": "string",
+                                                "maxLength": 255
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "title": "Motif"
+                              },
+                              "id_compte": {
+                                    "type": "integer",
+                                    "title": "Id Compte"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "montant",
+                              "id_compte"
+                        ],
+                        "title": "RetraitCreate"
+                  },
+                  "RoleCreate": {
+                        "properties": {
+                              "name": {
+                                    "$ref": "#/components/schemas/RoleName"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "name"
+                        ],
+                        "title": "RoleCreate"
+                  },
+                  "RoleName": {
+                        "type": "string",
+                        "enum": [
+                              "ADMIN",
+                              "GESTIONNAIRE",
+                              "CLIENT"
+                        ],
+                        "title": "RoleName"
+                  },
+                  "RoleResponse": {
+                        "properties": {
+                              "name": {
+                                    "$ref": "#/components/schemas/RoleName"
+                              },
+                              "id": {
+                                    "type": "integer",
+                                    "title": "Id"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "name",
+                              "id"
+                        ],
+                        "title": "RoleResponse"
+                  },
+                  "StatusUser": {
+                        "type": "string",
+                        "enum": [
+                              "ACTIF",
+                              "BLOQUE"
+                        ],
+                        "title": "StatusUser"
+                  },
+                  "StatutCompte": {
+                        "type": "string",
+                        "enum": [
+                              "ACTIF",
+                              "BLOQUE"
+                        ],
+                        "title": "StatutCompte"
+                  },
+                  "TransactionResponse": {
+                        "properties": {
+                              "id": {
+                                    "type": "integer",
+                                    "title": "Id"
+                              },
+                              "type": {
+                                    "$ref": "#/components/schemas/TypeTransaction"
+                              },
+                              "montant": {
+                                    "type": "string",
+                                    "title": "Montant"
+                              },
+                              "date": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "title": "Date"
+                              },
+                              "motif": {
+                                    "anyOf": [
+                                          {
+                                                "type": "string"
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "title": "Motif"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "id",
+                              "type",
+                              "montant",
+                              "date",
+                              "motif"
+                        ],
+                        "title": "TransactionResponse"
+                  },
+                  "TypeCompte": {
+                        "type": "string",
+                        "enum": [
+                              "COURANT",
+                              "EPARGNE"
+                        ],
+                        "title": "TypeCompte"
+                  },
+                  "TypeTransaction": {
+                        "type": "string",
+                        "enum": [
+                              "DEPOT",
+                              "RETRAIT",
+                              "VIREMENT"
+                        ],
+                        "title": "TypeTransaction"
+                  },
+                  "UserCreate": {
+                        "properties": {
+                              "first_name": {
+                                    "type": "string",
+                                    "title": "First Name"
+                              },
+                              "last_name": {
+                                    "type": "string",
+                                    "title": "Last Name"
+                              },
+                              "email": {
+                                    "type": "string",
+                                    "format": "email",
+                                    "title": "Email"
+                              },
+                              "password": {
+                                    "anyOf": [
+                                          {
+                                                "type": "string",
+                                                "maxLength": 128,
+                                                "minLength": 8
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "title": "Password"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "first_name",
+                              "last_name",
+                              "email",
+                              "password"
+                        ],
+                        "title": "UserCreate"
+                  },
+                  "UserResponse": {
+                        "properties": {
+                              "first_name": {
+                                    "type": "string",
+                                    "title": "First Name"
+                              },
+                              "last_name": {
+                                    "type": "string",
+                                    "title": "Last Name"
+                              },
+                              "email": {
+                                    "type": "string",
+                                    "format": "email",
+                                    "title": "Email"
+                              },
+                              "id": {
+                                    "type": "integer",
+                                    "title": "Id"
+                              },
+                              "status": {
+                                    "$ref": "#/components/schemas/StatusUser"
+                              },
+                              "role": {
+                                    "$ref": "#/components/schemas/RoleResponse"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "first_name",
+                              "last_name",
+                              "email",
+                              "id",
+                              "status",
+                              "role"
+                        ],
+                        "title": "UserResponse"
+                  },
+                  "UserUpdate": {
+                        "properties": {
+                              "first_name": {
+                                    "anyOf": [
+                                          {
+                                                "type": "string"
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "title": "First Name"
+                              },
+                              "last_name": {
+                                    "anyOf": [
+                                          {
+                                                "type": "string"
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "title": "Last Name"
+                              },
+                              "email": {
+                                    "anyOf": [
+                                          {
+                                                "type": "string",
+                                                "format": "email"
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "title": "Email"
+                              },
+                              "status": {
+                                    "anyOf": [
+                                          {
+                                                "$ref": "#/components/schemas/StatusUser"
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "default": "ACTIF"
+                              }
+                        },
+                        "type": "object",
+                        "title": "UserUpdate"
+                  },
+                  "ValidationError": {
+                        "properties": {
+                              "loc": {
+                                    "items": {
+                                          "anyOf": [
+                                                {
+                                                      "type": "string"
+                                                },
+                                                {
+                                                      "type": "integer"
+                                                }
+                                          ]
+                                    },
+                                    "type": "array",
+                                    "title": "Location"
+                              },
+                              "msg": {
+                                    "type": "string",
+                                    "title": "Message"
+                              },
+                              "type": {
+                                    "type": "string",
+                                    "title": "Error Type"
+                              },
+                              "input": {
+                                    "title": "Input"
+                              },
+                              "ctx": {
+                                    "type": "object",
+                                    "title": "Context"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "loc",
+                              "msg",
+                              "type"
+                        ],
+                        "title": "ValidationError"
+                  },
+                  "VirementCreate": {
+                        "properties": {
+                              "montant": {
+                                    "anyOf": [
+                                          {
+                                                "type": "number",
+                                                "exclusiveMinimum": 0
+                                          },
+                                          {
+                                                "type": "string"
+                                          }
+                                    ],
+                                    "title": "Montant"
+                              },
+                              "motif": {
+                                    "anyOf": [
+                                          {
+                                                "type": "string",
+                                                "maxLength": 255
+                                          },
+                                          {
+                                                "type": "null"
+                                          }
+                                    ],
+                                    "title": "Motif"
+                              },
+                              "id_compte_source": {
+                                    "type": "integer",
+                                    "title": "Id Compte Source"
+                              },
+                              "id_compte_destination": {
+                                    "type": "integer",
+                                    "title": "Id Compte Destination"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "montant",
+                              "id_compte_source",
+                              "id_compte_destination"
+                        ],
+                        "title": "VirementCreate"
+                  }
+            }
+      }
+}

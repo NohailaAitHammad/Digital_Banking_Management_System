@@ -2,7 +2,7 @@ from .schemas import AssignmentResponse, AssignmentUpdate, AssignmentCreate
 from abc import ABC, abstractmethod
 from app.core.service.base_service import BaseService
 from app.models import User, Assignment
-
+from app.core.pagination import PaginationParams
 class AssignmentService(BaseService[Assignment]):
 
       @abstractmethod
@@ -22,7 +22,7 @@ class AssignmentService(BaseService[Assignment]):
             pass
 
       @abstractmethod
-      def get_all_assignments(self):
+      def get_all_assignments(self, pagination : PaginationParams):
             pass
 
       @abstractmethod

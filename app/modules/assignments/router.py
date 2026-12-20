@@ -2,15 +2,15 @@ from fastapi import APIRouter, Depends, status
 from .service import AssignmentService
 from .dependencies import  get_assignment_service
 from .schemas import AssignmentCreate, AssignmentResponse, AssignmentUpdate
-
+from app.core.pagination import PaginationParams
 router = APIRouter(
       prefix="/assignments",
       tags=["Assignments"]
 )
 
 @router.get("/", status_code=200)
-def get_all_assignments(service : AssignmentService = Depends(get_assignment_service)):
-      return service.get_all_assignments()
+def get_all_assignments(service : AssignmentService = Depends(get_assignment_service),  pagination : PaginationParams = Depends()):
+      return service.get_all_assignments(pagination)
 
 @router.post("/",status_code=201)
 def create_assignment(data : AssignmentCreate, service : AssignmentService = Depends(get_assignment_service)):

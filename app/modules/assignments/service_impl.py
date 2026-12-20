@@ -10,6 +10,7 @@ from app.modules.users.models import StatusUser
 from .exceptions import AssignmentAlreadyExistsException, AssignmentNotFoundException, RoleNotAuthorizedException
 from app.modules.users.exceptions import UserNotActiveException
 from datetime import datetime, timezone
+from app.core.pagination import PaginationParams
 
 class AssignmentServiceImpl(AssignmentService):
       def __init__(self, repository : AssignmentRepository, user_service : UserService):
@@ -76,12 +77,22 @@ class AssignmentServiceImpl(AssignmentService):
                   for assig in assignemnts
             ]
 
-      def get_all_assignments(self) -> list[AssignmentResponse]:
+      def get_all_assignments(self,  pagination : PaginationParams) -> list[AssignmentResponse]:
 
-            assignments = self.repository.get_all()
-            return [
+            assignments = self.repository.get_all(pagination)
+            total = self.repository.count_all()
+
+            items =  [
                   AssignmentMapper.to_response(assig)
                   for assig in assignments]
+
+            return {
+                  "items" : items,
+                  "total" : total,
+                  "page" : pagination.page,
+                  "size" : pagination.size,
+                  "total_pages" : (total + pagination.size -1) // pagination.size
+            }
 
             
 

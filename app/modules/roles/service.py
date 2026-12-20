@@ -3,6 +3,7 @@ from .schemas import RoleCreate, RoleResponse
 from abc import ABC, abstractmethod
 from app.core.service.base_service import BaseService
 from .models import Role
+from app.core.pagination import PaginationParams
 class RoleService(BaseService[Role]):
 
       @abstractmethod
@@ -17,5 +18,5 @@ class RoleService(BaseService[Role]):
                   pass
 
       @abstractmethod
-      def get_all_roles(self) -> list[RoleResponse]:
+      def get_all_roles(self, pagination : PaginationParams) -> list[RoleResponse]:
             pass
