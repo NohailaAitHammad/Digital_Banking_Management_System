@@ -124,3 +124,6 @@ class UserServiceImpl(UserService):
             return [
                   UserMapper.to_response(user) for user in users
             ]
+
+      def get(self):
+            return self.repository.get_all(None)

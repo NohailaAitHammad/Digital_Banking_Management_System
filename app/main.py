@@ -8,6 +8,7 @@ from app.core.exceptions import AppException
 from app.core.exception_handlers import app_exception_handler, unexpected_exception_handler
 from app.modules.roles.exceptions import RoleNotFoundException, RoleAlreadyExistsException
 import  app.models
+from app.auth.auth_router import router as auth_router  
 app = FastAPI(title="Digital Banking Management System")
 
 app.include_router(roles_router)
@@ -15,6 +16,7 @@ app.include_router(user_router)
 app.include_router(assignment_router)
 app.include_router(compte_router)
 app.include_router(transaction_router)
+app.include_router(auth_router)
 
 
 app.add_exception_handler(

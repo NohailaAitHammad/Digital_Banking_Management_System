@@ -34,3 +34,7 @@ class UserService(BaseService[User]):
       @abstractmethod
       def search_users(self, query: str) -> list[UserResponse]:
             pass
+
+      @abstractmethod
+      def get(self):
+            pass

@@ -34,3 +34,8 @@ class UserNotActiveException(AppException):
                   message="This user is blocked or inactive.",
                   status_code=403,
             )
+
+
+class UserNotAuthorized(AppException):
+      def __init__(self):
+            super().__init__(message="Could not valide user", status_code = 401)
