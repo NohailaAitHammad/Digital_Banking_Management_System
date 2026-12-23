@@ -5,18 +5,20 @@ from .schemas import CompteCreate, CompteResponse
 from .dependencies import get_compte_service
 from .service import CompteService
 from app.core.pagination import PaginationParams
+from app.auth.auth_dependencies import get_current_user
 
 router = APIRouter(
       prefix="/comptes",
-      tags=["Comptes"]
+      tags=["Comptes"],
+      dependencies=[Depends(get_current_user)]
 )
-
 
 @router.post(
       "/",
       response_model=CompteResponse,
       status_code=status.HTTP_201_CREATED
 )
+
 def create_compte(
       compte_data: CompteCreate,
       service: CompteService = Depends(get_compte_service)

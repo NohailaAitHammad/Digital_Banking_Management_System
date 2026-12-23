@@ -39,3 +39,7 @@ class UserNotActiveException(AppException):
 class UserNotAuthorized(AppException):
       def __init__(self):
             super().__init__(message="Could not valide user", status_code = 401)
+
+class UnauthourizedUser(AppException):
+      def __init__(self):
+            super().__init__(message="Unauthorized User", status_code=403)

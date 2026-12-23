@@ -3,9 +3,13 @@ from .service import AssignmentService
 from .dependencies import  get_assignment_service
 from .schemas import AssignmentCreate, AssignmentResponse, AssignmentUpdate
 from app.core.pagination import PaginationParams
+from app.auth.auth_dependencies import get_current_user
+
+
 router = APIRouter(
       prefix="/assignments",
-      tags=["Assignments"]
+      tags=["Assignments"],
+      dependencies=[Depends(get_current_user)]
 )
 
 @router.get("/", status_code=200)

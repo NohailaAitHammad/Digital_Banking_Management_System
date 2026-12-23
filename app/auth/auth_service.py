@@ -36,3 +36,11 @@ class AuthService(BaseService[User]):
       @abstractmethod
       def refresh_access_token(self, refresh_token : str):
             pass
+
+      @abstractmethod
+      def get_current_user(token : str):
+            pass
+
+      @abstractmethod
+      def check_user_role(self, current_user, allowed_roles):
+            pass

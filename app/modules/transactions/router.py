@@ -11,9 +11,12 @@ from .schemas import (
 
 from app.core.pagination import PaginationParams
 
+from app.auth.auth_dependencies import get_current_user
+
 router = APIRouter(
       prefix="/transactions",
       tags=["Transactions"],
+      dependencies=[Depends(get_current_user)]
 )
 
 

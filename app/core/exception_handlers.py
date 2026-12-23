@@ -7,6 +7,13 @@ from app.core.logger import get_logger
 logger = get_logger(__name__)
 
 async def app_exception_handler(request : Request, exc : AppException): 
+      logger.warning(
+            "%s | %s %s",
+            exc.message,
+            request.method,
+            request.url.path
+      )
+
       return JSONResponse(
             status_code=exc.status_code,
             content={

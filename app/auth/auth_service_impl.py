@@ -4,7 +4,7 @@ from .auth_schemas import Token
 from app.modules.users.schemas import UserCreate, UserLogin, UserResponse
 
 from app.modules.users.repository import UserRepository
-from app.modules.users.exceptions import UserAlreadyExistsException, UserEmailNotFoundException, UserNotActiveException, UserNotFoundException, UserNotAuthorized
+from app.modules.users.exceptions import UserAlreadyExistsException, UserEmailNotFoundException, UserNotActiveException, UserNotFoundException, UserNotAuthorized, UnauthourizedUser
 from app.modules.roles.service import RoleService
 from app.core.security import hash_password, verifiy_password
 from app.modules.users.mapper import UserMapper
@@ -16,6 +16,8 @@ import jwt
 from app.core.config import settings
 from app.modules.roles.models import RoleName
 from .auth_mapper import AuthMapper
+from fastapi import HTTPException
+from .auht_exception import InvalidTokenException, TokenExpiredException
 
 SECRET_KEY ='4aecdcfd48d731ddab158b8ff0655fb633eafa627b1ea4fbbacbd4e58bb5fa61'
 ALGORITHM = 'HS256'
@@ -99,7 +101,7 @@ class AuthServiceImpl(AuthService):
 
       def create_access_token(self,user):
       
-            return self.create_token(user, "access", timedelta(minutes=20))
+            return self.create_token(user, "access", timedelta(days=1))
 
       def create_refresh_token(self,user):
 
@@ -126,4 +128,42 @@ class AuthServiceImpl(AuthService):
             new_access_token = self.create_access_token(user)
 
             return AuthMapper.to_acces_token_response(new_access_token)
+
+
+      def get_current_user(self, token : str):
+            # credentials_err = HTTPException(
+            #       status_code=401,
+            #       detail="Could not valide credentials",
+            #       headers={"WWW-Authenticate" : "Bearer"}
+            # )
+
+            try:
+                  payload= jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+
+            # except jwt.PyJWTError:
+            #       raise credentials_err
+            except jwt.ExpiredSignatureError:
+                  raise TokenExpiredException()
+            except jwt.InvalidTokenError:
+                  raise InvalidTokenException()
+
+            if payload.get('token_type') != 'access':
+                  raise InvalidTokenException()
             
+            user = self.repository.get_by_id(payload.get('id'))
+            if not user:
+                  raise UserNotFoundException(payload.get('id'))
+            
+            if user.status != StatusUser.ACTIF:
+                  raise UserNotActiveException()
+
+            return UserMapper.to_response(user)
+
+      def check_user_role(self, current_user, allowed_roles) -> UserResponse: 
+
+            user_role = current_user.role.name.value
+
+            if user_role not in allowed_roles:
+                  raise UnauthourizedUser()
+
+            return current_user
