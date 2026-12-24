@@ -27,7 +27,7 @@ class AssistantServiceImpl(AssistantService):
       MAX_QUESTION_LENGTH = 2000
       MAX_RESPONSE_LENGTH = 8000
 
-      def ask_question(self, question: AssistantRequest) -> AssistantResponse:
+      def ask_question_with_stream(self, question: AssistantRequest) -> AssistantResponse:
 
             validated_question = self.validate_question(
                   question=question.question
@@ -44,6 +44,33 @@ class AssistantServiceImpl(AssistantService):
             )
 
             response = self.get_answer_with_stream(
+                  client=client,
+                  model=settings.openroute_model,
+                  conversation=conversation
+            )
+
+            validated_response = self.validate_response(
+                  response=response
+            )
+
+            return AssistantMapper.to_answer(answer=validated_response)
+
+      def ask_question_without_strem(self, question : AssistantRequest):
+            validated_question = self.validate_question(
+                              question=question.question
+                        )
+            
+            conversation = self.create_conversation(
+                  system_text=BANKING_SYSTEM_PROMPT,
+                  user_text=validated_question
+            )
+
+            client = self.get_openrouter_client(
+                  api_key=settings.openroute_api_key,
+                  base_url=settings.openroute_base_url
+            )
+
+            response = self.get_answer(
                   client=client,
                   model=settings.openroute_model,
                   conversation=conversation

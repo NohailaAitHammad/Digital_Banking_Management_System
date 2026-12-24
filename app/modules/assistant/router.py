@@ -12,4 +12,8 @@ router = APIRouter(
 
 @router.post("/ask", status_code=200)
 def ask_question_assistant(question : AssistantRequest, service : AssistantService = Depends(get_assistant_service)) -> AssistantResponse :
-      return service.ask_question(question=question)
+      return service.ask_question_without_strem(question=question)
+
+@router.post("/ask/stream", status_code=200)
+def ask_question_assistant(question : AssistantRequest, service : AssistantService = Depends(get_assistant_service)) -> AssistantResponse :
+      return service.ask_question_with_stream(question=question)
