@@ -1,0 +1,125 @@
+[33mcommit 83f8daf97dd997e862d76e4a71647695ee6a6145[m[33m ([m[1;36mHEAD -> [m[1;32mmaster[m[33m)[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Thu Dec 24 16:36:11 2026 +0000
+
+     Intégration d'un assistant bancaire basé sur un LLM OpenRouter end to end without streaming
+
+[33mcommit 7e2059d706e46aada9ff10efc205da8d187bf535[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Thu Dec 24 16:33:43 2026 +0000
+
+     Intégration d'un assistant bancaire basé sur un LLM OpenRouter end to end without streaming
+
+[33mcommit a164e2ac459580f1b110c2ef5a4b8bd3939a6806[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Thu Dec 24 16:25:26 2026 +0000
+
+     Intégration d'un assistant bancaire basé sur un LLM OpenRouter end to end avec streaming
+
+[33mcommit e20b69fbaa8db2fa910c83ea67c41152497497e0[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Wed Dec 23 15:24:41 2026 +0000
+
+    Intégration d'un assistant bancaire basé sur un LLM
+
+[33mcommit 4e31bd69b8a7dffb1184de3aabdd95dd1d1e5d8d[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Wed Dec 23 15:23:07 2026 +0000
+
+    Intégration d'un assistant bancaire basé sur un LLM
+
+[33mcommit 35f0b7a50f35acfd4c962f04e8cd40e3efb34a99[m[33m ([m[1;31morigin/master[m[33m)[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Tue Dec 22 15:44:00 2026 +0000
+
+    Realisation de l'Authentification avec JWT end to end
+
+[33mcommit abf93acb31c21e025f332b3d781abd2fdb1a0100[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Sun Dec 20 21:28:56 2026 +0000
+
+    creation des Logs avec le module logging de Python
+
+[33mcommit aa7dabffb675589d61e5df272b101ec59a15002a[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Sun Dec 20 21:05:46 2026 +0000
+
+    Ajout de la paginations pour tous les models avec verification des enpoints et des schemas
+
+[33mcommit 0f9ab9d46964a85be4ff706777ee1b2c1d4462ca[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Sun Dec 20 19:59:14 2026 +0000
+
+    Delete .env
+
+[33mcommit 01619b2df2d954e8f9a91e06c4fa4c047636dbcf[m
+Merge: f6d6ea7 2b45bcc
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Sat Dec 19 14:47:17 2026 +0000
+
+    Merge pull request #2 from NohailaAitHammad/main
+    
+    Merge Main with Master
+
+[33mcommit 2b45bcc9423b991fbbb66f1c557885eefa257a91[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Fri Dec 18 17:23:37 2026 +0000
+
+    feat: implement financial transactions and API documentation
+
+[33mcommit 43e2dbdafcce5eea7596a5073f6e88fc42dc78d4[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Fri Dec 18 11:48:52 2026 +0000
+
+    Finalisation du endpoint Account du model au router et migration
+
+[33mcommit b10163f04c67d50d65444a0db2b738a22aec5358[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Fri Dec 18 00:56:40 2026 +0000
+
+    Finalisation du endpointAszsignment du model au router et migration
+
+[33mcommit 383014600f145063862c546663da646d471ca323[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Fri Dec 18 00:56:11 2026 +0000
+
+    Finalisation du endpointAszsignment du model au router et migration
+
+[33mcommit 53415f9156e23de23d055218e13c107f603ed61a[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Fri Dec 18 00:52:58 2026 +0000
+
+    Finalisation du endpointAszsignment du model au router
+
+[33mcommit a18656c7eea0ddc2677fa2c659225acf626979da[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Thu Dec 17 20:54:43 2026 +0000
+
+    Ajout de fontionnalite de  search_users
+
+[33mcommit 10eabd04a41eb784189a9e5c1c6e8ec6b5376d39[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Thu Dec 17 17:22:06 2026 +0000
+
+    creation du endpoint User du model au router
+
+[33mcommit f6d6ea7ff5f38b572073bdc1b4c58aa691dcc7a5[m
+Merge: 7f96208 f7e6139
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Wed Dec 16 17:15:42 2026 +0000
+
+    Merge pull request #1 from NohailaAitHammad/main
+    
+    Realisation du workflow database model repository service router de l…
+
+[33mcommit f7e6139329320dc9114074e84c662db62dba62de[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Wed Dec 16 17:12:50 2026 +0000
+
+    Realisation du workflow database model repository service router de l'entite role
+
+[33mcommit 7f9620883408b5eb17130e28afab903af07a7803[m
+Author: Codebynah <138702299+NohailaAitHammad@users.noreply.github.com>
+Date:   Tue Dec 15 14:39:03 2026 +0000
+
+    feat: Analyse et compréhension du besoin et Modélisation UML et Initialisation du projet avec dependances UV et l'architecure et implementation d'un exemple concret
