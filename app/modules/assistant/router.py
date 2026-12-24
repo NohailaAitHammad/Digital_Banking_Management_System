@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
 from app.auth.auth_dependencies import get_current_user
-from .dependencies import get_assistant_service
-from .schemas import AssistantResponse, AssistantRequest
-from .service import AssistantService
+from app.modules.assistant.dependencies import get_assistant_service
+from app.modules.assistant.schemas import AssistantResponse, AssistantRequest
+from app.modules.assistant.service import AssistantService
 
 router = APIRouter(
       prefix="/assistant",

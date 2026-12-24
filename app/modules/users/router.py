@@ -84,8 +84,3 @@ def unblock_user(
             raise UnauthourizedUser()
       
       return service.unblock_user(user_id)
-
-
-
-
-

@@ -4,3 +4,4 @@ READMEcopy.md
 .pytest_cache/
 __pycache__/
 logs/
+*.py[cod]
