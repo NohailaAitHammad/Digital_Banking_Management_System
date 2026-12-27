@@ -2,7 +2,6 @@ from sqlalchemy import Integer, Enum
 import enum
 from app.core.database import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-# from app.modules.users.models import User
 
 class RoleName(enum.Enum):
       ADMIN = 'ADMIN'

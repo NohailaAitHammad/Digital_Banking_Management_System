@@ -1,4 +1,3 @@
-#Transformer les objets SQLAlchemy en données adaptées aux Schemas et inversement, si nécessaire.
 
 from .models import Role
 from .schemas import RoleCreate, RoleResponse
