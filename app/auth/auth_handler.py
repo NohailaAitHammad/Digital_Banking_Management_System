@@ -1,32 +1,66 @@
 #generation et decodage des jwt
-import time
-from typing import Dict
+import uuid
+
+from datetime import datetime, timedelta
+from typing import Literal
 
 import jwt
-from decouple import config
 
-JWT_SECRET = config("secret")
-JWT_ALGORITHM = config("algorithm")
+from app.core.config import settings
 
+from .auht_exception import InvalidTokenException, TokenExpiredException
 
-def token_response(token : str):
-      return {
-            "access_token" : token
-      }
+TokenType = Literal["access", "refresh"]
 
-def sign_jwt(user_id : str) -> Dict[str, str]:
+def create_token(
+            *,
+            user_id : int,
+            email : str,
+            role : str,
+            token_type : str,
+            expires_delta : timedelta
+      ) -> str:
+
+      now = datetime.now(timedelta.utc)
+
       payload = {
-            "user_id" : user_id,
-            "expires" : time.time() + 600
+            "sub" : email,
+            "id" : user_id,
+            "role" : role,
+            "token_type" : token_type,
+            "iat" : int(now.timestamp()),
+            "exp" : int((now + expires_delta).timestamp()),
+            "jti" : uuid.uuid4.hex,
       }
 
-      token = jwt.encode(payload, JWT_SECRET,JWT_ALGORITHM)
+      return jwt.encode(
+            payload,
+            settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM
+      )
 
-      return token_response(token)
 
-def decode_jwt(token : str) -> dict:
+def decode_token(token : str, expected_type : TokenType) -> dict:
+
+      if not token or not isinstance(token, str):
+            raise InvalidTokenException()
+
       try : 
-            decoded_token = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
-            return decoded_token if decoded_token['expires'] >= time.time() else None
-      except:
-            return {}
+            payload = jwt.decode(
+                  token,
+                  settings.JWT_SECRET_KEY,
+                  algorithms=[settings.JWT_ALGORITHM],
+                  options={
+                  "require" : ["sub", "id", "token_type", "iat", "exp", "role"]}
+            )
+      except jwt.ExpiredSignatureError as error:
+            raise TokenExpiredException() from error
+      except jwt.InvalidTokenError as error:
+            raise InvalidTokenException() from error
+      
+      if payload.get("token_type") != expected_type:
+            raise InvalidTokenException()
+
+      if not isinstance(payload.get('id'), int):
+            raise InvalidTokenException()
+      
+      return payload

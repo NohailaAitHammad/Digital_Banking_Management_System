@@ -1,25 +1,15 @@
-from datetime import timedelta, datetime
-from typing import Annotated
-from fastapi import APIRouter, Depends, HTTPException
-from pydantic  import BaseModel
-from sqlalchemy.orm import Session
-from starlette import status
-from app.core.database import get_db
-from app.modules.users.models import User
-from app.modules.users.service import UserService
-from app.modules.users.schemas import UserCreate, UserLogin
-from passlib.context import CryptContext
-from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
-from jose import jwt, JWTError
+from fastapi import APIRouter, Depends, Query, status
+
+from app.modules.roles.models import RoleName
+from app.modules.users.schemas import UserCreate, UserLogin, UserResponse
+
 from .auth_service import AuthService
-from .auth_dependencies import get_auth_service
+from .auth_dependencies import get_auth_service, require_roles
 from .auth_schemas import (
       RefreshTokenRequest,
-      AccessTokenResponse
+      AccessTokenResponse,
+      Token
 )
-from fastapi.security import OAuth2PasswordBearer
-
-# oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token")
 
 router = APIRouter(
       prefix="/auth",
@@ -27,19 +17,39 @@ router = APIRouter(
 )
 
 
-@router.post("/", status_code=status.HTTP_201_CREATED)
+@router.post(
+            "/", status_code=status.HTTP_201_CREATED, response_model=UserResponse, dependencies=[Depends(require_roles(RoleName.ADMIN))]
+      )
 
-def create_user(user_data : UserCreate, role_name: str = "GESTIONNAIRE", service : AuthService = Depends(get_auth_service)):
+def create_user(
+      user_data : UserCreate,
+      role_name: RoleName = Query(default=RoleName.CLIENT),
+      service : AuthService = Depends(get_auth_service)
+) -> UserResponse:
+
       return service.create_user(user_data, role_name)
 
-@router.post("/login", status_code=200)
+@router.post(
+            "/login",
+            status_code=status.HTTP_200_OK
+      )
 
-def logging_for_access_token(form_data : UserLogin, service: AuthService = Depends(get_auth_service)):
-      return service.logging_for_access_token(form_data)
+def login(
+      form_data : UserLogin,
+      service: AuthService = Depends(get_auth_service)
+) -> Token:
 
-@router.post("/refresh")
+      return service.login(form_data)
 
-def refresh_token(refresh_data : RefreshTokenRequest,  service: AuthService = Depends(get_auth_service) ):
+@router.post(
+            "/refresh",
+            status_code=status.HTTP_200_OK,
+            response_model=AccessTokenResponse
+      )
+
+def refresh_token(
+      refresh_data : RefreshTokenRequest,
+      service: AuthService = Depends(get_auth_service) 
+) -> AccessTokenResponse:
+
       return service.refresh_access_token(refresh_data.refresh_token)
-
-

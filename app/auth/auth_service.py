@@ -1,46 +1,50 @@
 #logique 
 
-from .auth_schemas import Token
-from app.modules.users.schemas import UserCreate, UserLogin, UserResponse
 from abc import abstractmethod
+from collections.abc import Iterable
+
 from app.core.service.base_service import BaseService
 from app.modules.users.models import User
-from app.core.pagination import PaginationParams
-from datetime import timedelta, datetime
+from app.modules.roles.models import RoleName
+from app.modules.users.schemas import UserCreate, UserLogin, UserResponse
+
+from .auth_schemas import Token, AccessTokenResponse
+
 
 class AuthService(BaseService[User]):
 
       @abstractmethod
-      def create_user(self, user_data : UserCreate, role_name : str) -> UserResponse:
+      # Crée un CLIENT ou un GESTIONNAIRE (réservé à l'ADMIN)
+      def create_user(
+            self, user_data : UserCreate, role_name : RoleName
+      ) -> UserResponse:
             pass
 
       @abstractmethod
-      def logging_for_access_token(self, form_data: UserLogin ) -> Token:
+      #Vérifie email + mot de passe et émet access + refresh tokens
+      def login(
+            self, form_data: UserLogin 
+      ) -> Token:
             pass
 
       @abstractmethod
-      def check_user(email, password) -> UserResponse | bool:
+      #Émet un nouvel access token à partir d'un refresh token valide
+      def refresh_access_token(
+            self, refresh_token : str
+      ) -> AccessTokenResponse:
             pass
 
       @abstractmethod
-      def create_access_token(self, user):
+      #Résout l'utilisateur d'un access token (bloqué = refusé)
+      def get_current_user(
+            self, access_token : str
+      ) -> UserResponse:
             pass
 
       @abstractmethod
-      def create_refresh_token(self, user):
-            pass
-      @abstractmethod
-      def create_token(self, user, token_type : str, expires_delta : timedelta):
-            pass
-
-      @abstractmethod
-      def refresh_access_token(self, refresh_token : str):
-            pass
-
-      @abstractmethod
-      def get_current_user(token : str):
-            pass
-
-      @abstractmethod
-      def check_user_role(self, current_user, allowed_roles):
+      #RBAC : lève 403 si le rôle de l'utilisateur n'est pas autorisé
+      def check_user_role(
+            self,
+            current_user: UserResponse, allowed_roles :  Iterable[RoleName]
+      ) -> UserResponse:
             pass
