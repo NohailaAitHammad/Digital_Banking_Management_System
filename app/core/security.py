@@ -1,7 +1,9 @@
 from pwdlib import PasswordHash
+from pwdlib.hashers.argon2 import Argon2Hasher
 from pwdlib.hashers.bcrypt import BcryptHasher
 
-_password_hash = PasswordHash((BcryptHasher()))
+_password_hash = PasswordHash((BcryptHasher(), Argon2Hasher()))
+
 
 def hash_password(password: str) -> str:
 

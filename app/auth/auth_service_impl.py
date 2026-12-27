@@ -60,7 +60,7 @@ class AuthServiceImpl(AuthService):
             if self.repository.get_by_email(user_data.email) is not None:
                   raise UserAlreadyExistsException(user_data.email)
 
-            role = self.service.get_role_by_name(role_name)
+            role = self.role_service.get_role_by_name(role_name)
             
             user = UserMapper.to_model(
                   user_data=user_data,

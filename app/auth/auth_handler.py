@@ -1,7 +1,7 @@
 #generation et decodage des jwt
 import uuid
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 import jwt
@@ -21,7 +21,7 @@ def create_token(
             expires_delta : timedelta
       ) -> str:
 
-      now = datetime.now(timedelta.utc)
+      now = datetime.now(timezone.utc)
 
       payload = {
             "sub" : email,
@@ -30,7 +30,7 @@ def create_token(
             "token_type" : token_type,
             "iat" : int(now.timestamp()),
             "exp" : int((now + expires_delta).timestamp()),
-            "jti" : uuid.uuid4.hex,
+            "jti" : uuid.uuid4().hex,
       }
 
       return jwt.encode(

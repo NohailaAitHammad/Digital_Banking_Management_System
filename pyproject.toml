@@ -1,29 +1,48 @@
 [project]
 name = "digital-banking-management-system"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Digital Banking Management System - API FastAPI sécurisée (JWT, RBAC), assistant bancaire LLM, Docker"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "alembic>=1.20.1",
-    "black>=26.12.0",
     "fastapi>=0.168.0",
     "httpx>=0.29.0",
-    "httpx2>=2.18.1",
-    "mypy>=2.4.1",
     "openai>=3.76.1",
-    "passlib[bcrypt,bycrypt]>=1.9.6",
     "psycopg[binary]>=3.3.10",
-    "pwdlib[argon2]>=0.4.2",
+    "pwdlib[argon2,bcrypt]>=0.4.2",
     "pydantic-settings>=2.16.4",
     "pydantic[email]>=2.14.4",
     "pyjwt>=2.15.1",
-    "pytest>=9.2.0",
-    "python-decouple>=3.8",
     "python-dotenv>=1.2.4",
-    "python-jose[cryptography]>=3.5.0",
     "python-multipart>=0.0.37",
     "sqlalchemy>=2.1.10",
-    "sqlmodel>=0.0.50",
     "uvicorn[standard]>=0.57.0",
 ]
+
+[dependency-groups]
+dev = [
+    "black>=26.12.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+omit = [
+    "app/main.py",
+    "app/models.py",
+    "*/models.py",
+    "*/dependencies.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

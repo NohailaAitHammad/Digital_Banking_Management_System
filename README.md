@@ -1,162 +1,111 @@
-J'ai repris ton guide de réalisation du **Digital Banking Management System**. Je vais regrouper les étapes en un planning journalier, en respectant les priorités du projet et les estimations du document.
+# Digital Banking Management System (DBMS) — FinBank Solutions
 
-Le guide prévoit environ **35 heures de travail obligatoire**, avec le bonus `AuditLog` à réaliser uniquement s'il reste du temps.&#x20;
+API REST bancaire développée avec **FastAPI**, sécurisée par **JWT**
+(access + refresh tokens) et **RBAC** (CLIENT / GESTIONNAIRE / ADMIN),
+avec protection **IDOR**, tests automatisés (unitaires + intégration),
+assistant bancaire basé sur une API LLM externe, et conteneurisation
+**Docker / Docker Compose** avec PostgreSQL.
 
-Texte collé(20261214-145742).txt
+Architecture modulaire, par module métier :
 
+```
+Router → Service (contrat abstrait) → ServiceImpl → Repository → SQLAlchemy
+```
 
+Modules : `auth`, `users`, `roles`, `accounts` (comptes),
+`assignments` (affectations client ↔ gestionnaire), `transactions`,
+`assistant`. Exceptions centralisées dans `app/core`
+(401 = authentification, 403 = autorisation / utilisateur bloqué).
 
-# **Planning de réalisation — du 14 au 18 décembre**
+## Matrice d'autorisation (RBAC)
 
+| Fonctionnalité | CLIENT | GESTIONNAIRE | ADMIN |
+|---|:---:|:---:|:---:|
+| Dépôt / retrait / virement (ses comptes) | ✅ | ❌ | ❌ |
+| Consulter ses comptes et son historique | ✅ | supervision | supervision |
+| Créer / bloquer / débloquer un compte | ❌ | ✅ | ❌ |
+| Créer un client ou un gestionnaire | ❌ | ❌ | ✅ |
+| Gérer les affectations | ❌ | lecture (les siennes) | ✅ |
+| Gérer les rôles, lister les utilisateurs | ❌ | ❌ | ✅ |
+| Bloquer / débloquer un utilisateur | ❌ | ✅ | ✅ |
+| Assistant bancaire | ✅ | ✅ | ✅ |
 
+En plus du RBAC, un client ne peut accéder qu'à **ses propres**
+comptes, transactions et affectations (protection IDOR), et un
+utilisateur **bloqué** ne peut ni se connecter, ni utiliser un token
+déjà émis, ni le renouveler.
 
-35 heures estimées
+Routes publiques : `POST /auth/login`, `POST /auth/refresh`
+(refresh token valide requis) et `GET /health`.
+Toutes les autres routes exigent `Authorization: Bearer <access_token>`.
 
-Priorité : MVP fonctionnel
+## Configuration
 
+```bash
+cp .env.example .env
+# Édite .env : JWT_SECRET_KEY (32+ caractères), mots de passe,
+# clé API LLM, compte ADMIN initial...
+python -c "import secrets; print(secrets.token_hex(32))"  # pour JWT_SECRET_KEY
+```
 
+Aucun secret n'est codé en dur : JWT, base de données et LLM sont
+lus depuis le `.env` (voir `.env.example`).
 
-## **Jour 1 — 14 décembre : Conception et initialisation**
+## Lancement avec Docker (recommandé)
 
-OBJECTIF : préparer le projet avant de développer les fonctionnalités.
+```bash
+docker compose up --build
+```
 
-| Tâches                                             | Durée   |
-| -------------------------------------------------- | ------- |
-| Comprendre les entités, relations et cardinalités  | 1 h     |
-| Définir les règles métier et les contraintes SQL   | 1 h     |
-| Dessiner le diagramme de classes PlantUML          | 1 h     |
-| Initialiser Git et le projet avec `uv`             | 1 h     |
-| Installer les dépendances et configurer PostgreSQL | 1 h     |
-| **Total**                                          | **5 h** |
+- API : http://localhost:8000 — documentation Swagger : http://localhost:8000/docs
+- PostgreSQL : port 5432, données persistées dans un volume Docker
+- L'API attend que PostgreSQL soit prêt (healthcheck), applique les
+  migrations Alembic, puis démarre.
+- pgAdmin (optionnel) : `docker compose --profile tools up pgadmin`
+  → http://localhost:5050
 
-**Livrables :**
+Créer les rôles et le premier compte ADMIN (une seule fois) :
 
-- Diagramme de classes.
-- Liste des règles métier.
-- Projet FastAPI initialisé.
-- Connexion PostgreSQL fonctionnelle.
-- `.env` et `.env.example`.
+```bash
+docker compose exec api python scripts/seed.py
+```
 
-## **Jour 2 — 15 décembre : Architecture et gestion des utilisateurs**
+Puis connecte-toi avec `ADMIN_EMAIL` / `ADMIN_PASSWORD` du `.env`
+via `POST /auth/login`, et crée clients et gestionnaires via
+`POST /auth/?role_name=CLIENT` (ou `GESTIONNAIRE`) avec le token ADMIN.
 
-OBJECTIF : construire le socle technique et le premier module fonctionnel.
+## Lancement en local (sans Docker)
 
-| Tâches                                         | Durée   |
-| ---------------------------------------------- | ------- |
-| Config, Database, Session et Base SQLAlchemy   | 1 h     |
-| Exceptions globales et logging                 | 1 h     |
-| Architecture Router → Service → Repository     | 1 h     |
-| Développer le module Role et User              | 2 h     |
-| Développer le module Affectation               | 1 h     |
-| Tester création, consultation et réaffectation | 1 h     |
-| **Total**                                      | **7 h** |
+```bash
+uv sync
+uv run alembic upgrade head
+uv run python scripts/seed.py
+uv run uvicorn app.main:app --reload
+```
 
-**Livrables :**
+Pense à adapter `DATABASE_URL` dans le `.env` (hôte `localhost`
+au lieu de `db`).
 
-- Architecture modulaire opérationnelle.
-- Module `users`.
-- Module `assignments`.
-- Première migration Alembic.
-- Routes utilisateurs et affectations testées.
+## Tests et couverture
 
-## **Jour 3 — 16 décembre : Gestion des comptes**
+```bash
+uv run pytest
+uv run pytest --cov=app --cov-report=term-missing --cov-report=html
+```
 
-OBJECTIF : développer les comptes courants et épargne.
+- **Tests unitaires** (`tests/unit/`) : services auth, avec `unittest.mock` pour isoler la logique
+  métier (succès et échecs : mauvais mot de passe, token expiré,
+  mauvais type de token, IDOR, plafonds, solde insuffisant...).
+- **Tests d'intégration** (`tests/integration/`) : `TestClient` de
+  FastAPI + SQLite en mémoire, codes HTTP et accès aux routes
+  protégées vérifiés de bout en bout.
+- **Couverture** : rapport HTML généré dans `htmlcov/index.html`.
 
-| Tâches                                             | Durée   |
-| -------------------------------------------------- | ------- |
-| Modèle SQLAlchemy et schemas de Compte             | 1 h     |
-| Repository et Service                              | 1 h     |
-| Création des comptes courant et épargne            | 1 h     |
-| Génération du numéro de compte et gestion du solde | 1 h     |
-| Blocage et déblocage des comptes                   | 1 h     |
-| Tests des règles métier                            | 1 h     |
-| **Total**                                          | **6 h** |
+## Assistant bancaire
 
-**Livrables :**
-
-- Module `accounts`.
-- Création et consultation des comptes.
-- Gestion des statuts.
-- Contraintes d'unicité.
-- Tests des règles métier.
-
-## **Jour 4 — 17 décembre : Opérations financières**
-
-Journée la plus importante
-
-OBJECTIF : développer les trois opérations financières.
-
-| Tâches                                                    | Durée   |
-| --------------------------------------------------------- | ------- |
-| Préparer le modèle Transaction et les tables spécialisées | 1 h     |
-| Développer l'opération Dépôt                              | 1 h     |
-| Développer l'opération Retrait et ses plafonds            | 2 h     |
-| Développer l'opération Virement                           | 2 h     |
-| Gérer atomicité, commit et rollback                       | 1 h     |
-| Tester les erreurs et les cas limites                     | 1 h     |
-| **Total**                                                 | **8 h** |
-
-**Livrables :**
-
-- Module `transactions`.
-- Dépôt fonctionnel.
-- Retrait avec vérification des plafonds.
-- Virement entre deux comptes du même client.
-- Historique immuable.
-- Opérations atomiques.
-
-## **Jour 5 — 18 décembre : Finalisation et livraison**
-
-OBJECTIF : rendre le projet stable et prêt pour la démonstration.
-
-| Tâches                                        | Durée   |
-| --------------------------------------------- | ------- |
-| Historique, filtres et pagination             | 3 h     |
-| Tests d'intégration et vérification des accès | 2 h     |
-| Smoke test complet depuis Swagger             | 1 h     |
-| README et documentation d'installation        | 1 h     |
-| Stabilisation et corrections finales          | 2 h     |
-| **Total**                                     | **9 h** |
-
-**Livrables :**
-
-- API REST complète.
-- Swagger fonctionnel.
-- Historique avec filtres et pagination.
-- Tests principaux.
-- README complet.
-- Diagramme PlantUML conforme au code.
-- Projet prêt pour la démonstration.
-
-## **Vue globale du planning**
-
-Répartition du travail par jour
-
-Heures estimées pour chaque journée.
-
-0 h3 h6 h9 h12 h14 déc.15 déc.16 déc.17 déc.18 déc.
-
-## **Ordre de priorité si tu prends du retard**
-
-1. Opérations financières correctes et sécurisées.
-2. Gestion des comptes et des affectations.
-3. Routes principales et Swagger.
-4. Tests des règles métier critiques.
-5. README et PlantUML.
-6. Bonus `AuditLog`, seulement si tout le reste est terminé.
-
-## **Ma recommandation pour ta façon de travailler**
-
-Ne passe pas toute une journée à écrire du code sans comprendre ce que tu fais. Pour chaque fonctionnalité, garde cette méthode :
-
-1. Comprendre la règle métier.
-2. Identifier les données nécessaires.
-3. Concevoir le modèle et les schemas.
-4. Développer Repository.
-5. Développer Service et ServiceImpl.
-6. Créer les routes.
-7. Tester sur Swagger ou avec pytest.
-8. Faire un commit Git.
-
-**Une précision importante :** ce planning représente 35 heures estimées, donc une charge assez intense sur cinq jours. Si tu as moins de temps disponible, il faudra réduire le périmètre secondaire, pas sacrifier l'atomicité des opérations financières.
+`POST /assistant/ask` (et `/assistant/ask/stream`), accessible aux
+trois rôles authentifiés. Le system prompt
+(`app/modules/assistant/prompt.py`) limite l'assistant au domaine
+bancaire ; le fournisseur, le modèle et les paramètres de génération
+(`temperature`, `top_p`, `max_tokens`) sont configurés dans le `.env`.
+Les erreurs du fournisseur sont traduites en 502/504.

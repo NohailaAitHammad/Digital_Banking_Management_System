@@ -5,19 +5,58 @@
             "version": "0.1.0"
       },
       "paths": {
-            "/roles/": {
+            "/health": {
+                  "get": {
+                        "tags": [
+                              "health"
+                        ],
+                        "summary": "Health",
+                        "operationId": "health_health_get",
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "additionalProperties": true,
+                                                      "type": "object",
+                                                      "title": "Response Health Health Get"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/auth/": {
                   "post": {
                         "tags": [
-                              "Roles"
+                              "auth"
                         ],
-                        "summary": "Create Route",
-                        "operationId": "create_route_roles__post",
+                        "summary": "Create User",
+                        "operationId": "create_user_auth__post",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
+                        "parameters": [
+                              {
+                                    "name": "role_name",
+                                    "in": "query",
+                                    "required": false,
+                                    "schema": {
+                                          "$ref": "#/components/schemas/RoleName",
+                                          "default": "CLIENT"
+                                    }
+                              }
+                        ],
                         "requestBody": {
                               "required": true,
                               "content": {
                                     "application/json": {
                                           "schema": {
-                                                "$ref": "#/components/schemas/RoleCreate"
+                                                "$ref": "#/components/schemas/UserCreate"
                                           }
                                     }
                               }
@@ -27,7 +66,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/UserResponse"
+                                                }
                                           }
                                     }
                               },
@@ -42,13 +83,102 @@
                                     }
                               }
                         }
-                  },
+                  }
+            },
+            "/auth/login": {
+                  "post": {
+                        "tags": [
+                              "auth"
+                        ],
+                        "summary": "Login",
+                        "operationId": "login_auth_login_post",
+                        "requestBody": {
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/UserLogin"
+                                          }
+                                    }
+                              },
+                              "required": true
+                        },
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/Token"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/auth/refresh": {
+                  "post": {
+                        "tags": [
+                              "auth"
+                        ],
+                        "summary": "Refresh Token",
+                        "operationId": "refresh_token_auth_refresh_post",
+                        "requestBody": {
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/RefreshTokenRequest"
+                                          }
+                                    }
+                              },
+                              "required": true
+                        },
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/AccessTokenResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/roles/": {
                   "get": {
                         "tags": [
                               "Roles"
                         ],
                         "summary": "Get Roles",
                         "operationId": "get_roles_roles__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "page",
@@ -56,6 +186,7 @@
                                     "required": false,
                                     "schema": {
                                           "type": "integer",
+                                          "minimum": 1,
                                           "default": 1,
                                           "title": "Page"
                                     }
@@ -78,7 +209,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/PaginatedResponse_RoleResponse_"
+                                                }
                                           }
                                     }
                               },
@@ -102,6 +235,11 @@
                         ],
                         "summary": "Get Role By Id",
                         "operationId": "get_role_by_id_roles__role_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "role_id",
@@ -144,14 +282,18 @@
                         ],
                         "summary": "Get Role By Name",
                         "operationId": "get_role_by_name_roles_name__name__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "name",
                                     "in": "path",
                                     "required": true,
                                     "schema": {
-                                          "type": "string",
-                                          "title": "Name"
+                                          "$ref": "#/components/schemas/RoleName"
                                     }
                               }
                         ],
@@ -186,6 +328,11 @@
                         ],
                         "summary": "Search Users",
                         "operationId": "search_users_users_search_get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "query",
@@ -227,61 +374,17 @@
                   }
             },
             "/users/": {
-                  "post": {
-                        "tags": [
-                              "Users"
-                        ],
-                        "summary": "Create User",
-                        "operationId": "create_user_users__post",
-                        "parameters": [
-                              {
-                                    "name": "role_name",
-                                    "in": "query",
-                                    "required": false,
-                                    "schema": {
-                                          "type": "string",
-                                          "default": "GESTIONNAIRE",
-                                          "title": "Role Name"
-                                    }
-                              }
-                        ],
-                        "requestBody": {
-                              "required": true,
-                              "content": {
-                                    "application/json": {
-                                          "schema": {
-                                                "$ref": "#/components/schemas/UserCreate"
-                                          }
-                                    }
-                              }
-                        },
-                        "responses": {
-                              "201": {
-                                    "description": "Successful Response",
-                                    "content": {
-                                          "application/json": {
-                                                "schema": {}
-                                          }
-                                    }
-                              },
-                              "422": {
-                                    "description": "Validation Error",
-                                    "content": {
-                                          "application/json": {
-                                                "schema": {
-                                                      "$ref": "#/components/schemas/HTTPValidationError"
-                                                }
-                                          }
-                                    }
-                              }
-                        }
-                  },
                   "get": {
                         "tags": [
                               "Users"
                         ],
                         "summary": "Get All Users",
                         "operationId": "get_all_users_users__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "page",
@@ -289,6 +392,7 @@
                                     "required": false,
                                     "schema": {
                                           "type": "integer",
+                                          "minimum": 1,
                                           "default": 1,
                                           "title": "Page"
                                     }
@@ -311,7 +415,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/PaginatedResponse_UserResponse_"
+                                                }
                                           }
                                     }
                               },
@@ -335,6 +441,11 @@
                         ],
                         "summary": "Get User By Id",
                         "operationId": "get_user_by_id_users__user_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "user_id",
@@ -351,7 +462,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/UserResponse"
+                                                }
                                           }
                                     }
                               },
@@ -373,6 +486,11 @@
                         ],
                         "summary": "Update User",
                         "operationId": "update_user_users__user_id__put",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "user_id",
@@ -399,7 +517,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/UserResponse"
+                                                }
                                           }
                                     }
                               },
@@ -423,6 +543,11 @@
                         ],
                         "summary": "Get User By Email",
                         "operationId": "get_user_by_email_users_email__email__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "email",
@@ -439,7 +564,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/UserResponse"
+                                                }
                                           }
                                     }
                               },
@@ -463,12 +590,18 @@
                         ],
                         "summary": "Block User",
                         "operationId": "block_user_users_block__user_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "user_id",
                                     "in": "path",
                                     "required": true,
                                     "schema": {
+                                          "type": "integer",
                                           "title": "User Id"
                                     }
                               }
@@ -478,7 +611,54 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/UserResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  },
+                  "patch": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Block User",
+                        "operationId": "block_user_users_block__user_id__patch",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
+                        "parameters": [
+                              {
+                                    "name": "user_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "User Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/UserResponse"
+                                                }
                                           }
                                     }
                               },
@@ -502,12 +682,18 @@
                         ],
                         "summary": "Unblock User",
                         "operationId": "unblock_user_users_unblock__user_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "user_id",
                                     "in": "path",
                                     "required": true,
                                     "schema": {
+                                          "type": "integer",
                                           "title": "User Id"
                                     }
                               }
@@ -517,7 +703,54 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/UserResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  },
+                  "patch": {
+                        "tags": [
+                              "Users"
+                        ],
+                        "summary": "Unblock User",
+                        "operationId": "unblock_user_users_unblock__user_id__patch",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
+                        "parameters": [
+                              {
+                                    "name": "user_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "User Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/UserResponse"
+                                                }
                                           }
                                     }
                               },
@@ -541,6 +774,11 @@
                         ],
                         "summary": "Get All Assignments",
                         "operationId": "get_all_assignments_assignments__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "page",
@@ -548,6 +786,7 @@
                                     "required": false,
                                     "schema": {
                                           "type": "integer",
+                                          "minimum": 1,
                                           "default": 1,
                                           "title": "Page"
                                     }
@@ -570,7 +809,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/PaginatedResponse_AssignmentResponse_"
+                                                }
                                           }
                                     }
                               },
@@ -592,6 +833,11 @@
                         ],
                         "summary": "Create Assignment",
                         "operationId": "create_assignment_assignments__post",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "requestBody": {
                               "required": true,
                               "content": {
@@ -607,47 +853,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
-                                          }
-                                    }
-                              },
-                              "422": {
-                                    "description": "Validation Error",
-                                    "content": {
-                                          "application/json": {
                                                 "schema": {
-                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                      "$ref": "#/components/schemas/AssignmentResponse"
                                                 }
-                                          }
-                                    }
-                              }
-                        }
-                  }
-            },
-            "/assignments/{assignment_id}": {
-                  "get": {
-                        "tags": [
-                              "Assignments"
-                        ],
-                        "summary": "Get By Assignment Id",
-                        "operationId": "get_by_assignment_id_assignments__assignment_id__get",
-                        "parameters": [
-                              {
-                                    "name": "assignment_id",
-                                    "in": "path",
-                                    "required": true,
-                                    "schema": {
-                                          "type": "integer",
-                                          "title": "Assignment Id"
-                                    }
-                              }
-                        ],
-                        "responses": {
-                              "200": {
-                                    "description": "Successful Response",
-                                    "content": {
-                                          "application/json": {
-                                                "schema": {}
                                           }
                                     }
                               },
@@ -671,6 +879,11 @@
                         ],
                         "summary": "Get By Client Id",
                         "operationId": "get_by_client_id_assignments_client__client_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "client_id",
@@ -687,7 +900,13 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "type": "array",
+                                                      "items": {
+                                                            "$ref": "#/components/schemas/AssignmentResponse"
+                                                      },
+                                                      "title": "Response Get By Client Id Assignments Client  Client Id  Get"
+                                                }
                                           }
                                     }
                               },
@@ -709,8 +928,13 @@
                         "tags": [
                               "Assignments"
                         ],
-                        "summary": "Get By Getstionnaire Id",
-                        "operationId": "get_by_getstionnaire_id_assignments_gestionnaire__gestionnaire_id__get",
+                        "summary": "Get By Gestionnaire Id",
+                        "operationId": "get_by_gestionnaire_id_assignments_gestionnaire__gestionnaire_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "gestionnaire_id",
@@ -727,7 +951,13 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "type": "array",
+                                                      "items": {
+                                                            "$ref": "#/components/schemas/AssignmentResponse"
+                                                      },
+                                                      "title": "Response Get By Gestionnaire Id Assignments Gestionnaire  Gestionnaire Id  Get"
+                                                }
                                           }
                                     }
                               },
@@ -751,6 +981,11 @@
                         ],
                         "summary": "Reassign Client",
                         "operationId": "reassign_client_assignments_reassign__client_id___new_gestionnaire_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "client_id",
@@ -776,7 +1011,110 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/AssignmentResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  },
+                  "patch": {
+                        "tags": [
+                              "Assignments"
+                        ],
+                        "summary": "Reassign Client",
+                        "operationId": "reassign_client_assignments_reassign__client_id___new_gestionnaire_id__patch",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
+                        "parameters": [
+                              {
+                                    "name": "client_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Client Id"
+                                    }
+                              },
+                              {
+                                    "name": "new_gestionnaire_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "New Gestionnaire Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/AssignmentResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        }
+                  }
+            },
+            "/assignments/{assignment_id}": {
+                  "get": {
+                        "tags": [
+                              "Assignments"
+                        ],
+                        "summary": "Get Assignment By Id",
+                        "operationId": "get_assignment_by_id_assignments__assignment_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
+                        "parameters": [
+                              {
+                                    "name": "assignment_id",
+                                    "in": "path",
+                                    "required": true,
+                                    "schema": {
+                                          "type": "integer",
+                                          "title": "Assignment Id"
+                                    }
+                              }
+                        ],
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/AssignmentResponse"
+                                                }
                                           }
                                     }
                               },
@@ -800,6 +1138,11 @@
                         ],
                         "summary": "Create Compte",
                         "operationId": "create_compte_comptes__post",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "requestBody": {
                               "required": true,
                               "content": {
@@ -839,6 +1182,11 @@
                         ],
                         "summary": "Get All Comptes",
                         "operationId": "get_all_comptes_comptes__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "page",
@@ -846,6 +1194,7 @@
                                     "required": false,
                                     "schema": {
                                           "type": "integer",
+                                          "minimum": 1,
                                           "default": 1,
                                           "title": "Page"
                                     }
@@ -869,11 +1218,7 @@
                                     "content": {
                                           "application/json": {
                                                 "schema": {
-                                                      "type": "array",
-                                                      "items": {
-                                                            "$ref": "#/components/schemas/CompteResponse"
-                                                      },
-                                                      "title": "Response Get All Comptes Comptes  Get"
+                                                      "$ref": "#/components/schemas/PaginatedResponse_CompteResponse_"
                                                 }
                                           }
                                     }
@@ -898,6 +1243,11 @@
                         ],
                         "summary": "Get Compte By Numero",
                         "operationId": "get_compte_by_numero_comptes_numero__numero_compte__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "numero_compte",
@@ -940,6 +1290,11 @@
                         ],
                         "summary": "Get Comptes By User",
                         "operationId": "get_comptes_by_user_comptes_user__user_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "user_id",
@@ -986,6 +1341,11 @@
                         ],
                         "summary": "Get Compte By Id",
                         "operationId": "get_compte_by_id_comptes__compte_id__get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "compte_id",
@@ -1028,6 +1388,11 @@
                         ],
                         "summary": "Block Compte",
                         "operationId": "block_compte_comptes__compte_id__block_patch",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "compte_id",
@@ -1070,6 +1435,11 @@
                         ],
                         "summary": "Unblock Compte",
                         "operationId": "unblock_compte_comptes__compte_id__unblock_patch",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "compte_id",
@@ -1143,7 +1513,12 @@
                                           }
                                     }
                               }
-                        }
+                        },
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ]
                   }
             },
             "/transactions/retrait": {
@@ -1184,7 +1559,12 @@
                                           }
                                     }
                               }
-                        }
+                        },
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ]
                   }
             },
             "/transactions/virement": {
@@ -1225,7 +1605,12 @@
                                           }
                                     }
                               }
-                        }
+                        },
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ]
                   }
             },
             "/transactions/compte/{id_compte}/historique": {
@@ -1235,6 +1620,11 @@
                         ],
                         "summary": "Get History By Compte",
                         "operationId": "get_history_by_compte_transactions_compte__id_compte__historique_get",
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ],
                         "parameters": [
                               {
                                     "name": "id_compte",
@@ -1251,6 +1641,7 @@
                                     "required": false,
                                     "schema": {
                                           "type": "integer",
+                                          "minimum": 1,
                                           "default": 1,
                                           "title": "Page"
                                     }
@@ -1273,7 +1664,9 @@
                                     "description": "Successful Response",
                                     "content": {
                                           "application/json": {
-                                                "schema": {}
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/PaginatedResponse_TransactionResponse_"
+                                                }
                                           }
                                     }
                               },
@@ -1289,10 +1682,120 @@
                               }
                         }
                   }
+            },
+            "/assistant/ask": {
+                  "post": {
+                        "tags": [
+                              "assistant"
+                        ],
+                        "summary": "Ask Question",
+                        "operationId": "ask_question_assistant_ask_post",
+                        "requestBody": {
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/AssistantRequest"
+                                          }
+                                    }
+                              },
+                              "required": true
+                        },
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/AssistantResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        },
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ]
+                  }
+            },
+            "/assistant/ask/stream": {
+                  "post": {
+                        "tags": [
+                              "assistant"
+                        ],
+                        "summary": "Ask Question Stream",
+                        "operationId": "ask_question_stream_assistant_ask_stream_post",
+                        "requestBody": {
+                              "content": {
+                                    "application/json": {
+                                          "schema": {
+                                                "$ref": "#/components/schemas/AssistantRequest"
+                                          }
+                                    }
+                              },
+                              "required": true
+                        },
+                        "responses": {
+                              "200": {
+                                    "description": "Successful Response",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/AssistantResponse"
+                                                }
+                                          }
+                                    }
+                              },
+                              "422": {
+                                    "description": "Validation Error",
+                                    "content": {
+                                          "application/json": {
+                                                "schema": {
+                                                      "$ref": "#/components/schemas/HTTPValidationError"
+                                                }
+                                          }
+                                    }
+                              }
+                        },
+                        "security": [
+                              {
+                                    "JWTBearer": []
+                              }
+                        ]
+                  }
             }
       },
       "components": {
             "schemas": {
+                  "AccessTokenResponse": {
+                        "properties": {
+                              "access_token": {
+                                    "type": "string",
+                                    "title": "Access Token"
+                              },
+                              "token_type": {
+                                    "type": "string",
+                                    "title": "Token Type",
+                                    "default": "bearer"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "access_token"
+                        ],
+                        "title": "AccessTokenResponse"
+                  },
                   "AssignmentCreate": {
                         "properties": {
                               "client_id": {
@@ -1310,6 +1813,71 @@
                               "gestionnaire_id"
                         ],
                         "title": "AssignmentCreate"
+                  },
+                  "AssignmentResponse": {
+                        "properties": {
+                              "client_id": {
+                                    "type": "integer",
+                                    "title": "Client Id"
+                              },
+                              "gestionnaire_id": {
+                                    "type": "integer",
+                                    "title": "Gestionnaire Id"
+                              },
+                              "id": {
+                                    "type": "integer",
+                                    "title": "Id"
+                              },
+                              "date_assignment": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "title": "Date Assignment"
+                              },
+                              "client": {
+                                    "$ref": "#/components/schemas/UserResponse"
+                              },
+                              "gestionnaire": {
+                                    "$ref": "#/components/schemas/UserResponse"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "client_id",
+                              "gestionnaire_id",
+                              "id",
+                              "date_assignment",
+                              "client",
+                              "gestionnaire"
+                        ],
+                        "title": "AssignmentResponse"
+                  },
+                  "AssistantRequest": {
+                        "properties": {
+                              "question": {
+                                    "type": "string",
+                                    "maxLength": 2000,
+                                    "minLength": 2,
+                                    "title": "Question"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "question"
+                        ],
+                        "title": "AssistantRequest"
+                  },
+                  "AssistantResponse": {
+                        "properties": {
+                              "answer": {
+                                    "type": "string",
+                                    "title": "Answer"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "answer"
+                        ],
+                        "title": "AssistantResponse"
                   },
                   "CompteCreate": {
                         "properties": {
@@ -1421,6 +1989,200 @@
                         "type": "object",
                         "title": "HTTPValidationError"
                   },
+                  "PaginatedResponse_AssignmentResponse_": {
+                        "properties": {
+                              "items": {
+                                    "items": {
+                                          "$ref": "#/components/schemas/AssignmentResponse"
+                                    },
+                                    "type": "array",
+                                    "title": "Items"
+                              },
+                              "total": {
+                                    "type": "integer",
+                                    "title": "Total"
+                              },
+                              "page": {
+                                    "type": "integer",
+                                    "title": "Page"
+                              },
+                              "size": {
+                                    "type": "integer",
+                                    "title": "Size"
+                              },
+                              "total_pages": {
+                                    "type": "integer",
+                                    "title": "Total Pages"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "items",
+                              "total",
+                              "page",
+                              "size",
+                              "total_pages"
+                        ],
+                        "title": "PaginatedResponse[AssignmentResponse]"
+                  },
+                  "PaginatedResponse_CompteResponse_": {
+                        "properties": {
+                              "items": {
+                                    "items": {
+                                          "$ref": "#/components/schemas/CompteResponse"
+                                    },
+                                    "type": "array",
+                                    "title": "Items"
+                              },
+                              "total": {
+                                    "type": "integer",
+                                    "title": "Total"
+                              },
+                              "page": {
+                                    "type": "integer",
+                                    "title": "Page"
+                              },
+                              "size": {
+                                    "type": "integer",
+                                    "title": "Size"
+                              },
+                              "total_pages": {
+                                    "type": "integer",
+                                    "title": "Total Pages"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "items",
+                              "total",
+                              "page",
+                              "size",
+                              "total_pages"
+                        ],
+                        "title": "PaginatedResponse[CompteResponse]"
+                  },
+                  "PaginatedResponse_RoleResponse_": {
+                        "properties": {
+                              "items": {
+                                    "items": {
+                                          "$ref": "#/components/schemas/RoleResponse"
+                                    },
+                                    "type": "array",
+                                    "title": "Items"
+                              },
+                              "total": {
+                                    "type": "integer",
+                                    "title": "Total"
+                              },
+                              "page": {
+                                    "type": "integer",
+                                    "title": "Page"
+                              },
+                              "size": {
+                                    "type": "integer",
+                                    "title": "Size"
+                              },
+                              "total_pages": {
+                                    "type": "integer",
+                                    "title": "Total Pages"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "items",
+                              "total",
+                              "page",
+                              "size",
+                              "total_pages"
+                        ],
+                        "title": "PaginatedResponse[RoleResponse]"
+                  },
+                  "PaginatedResponse_TransactionResponse_": {
+                        "properties": {
+                              "items": {
+                                    "items": {
+                                          "$ref": "#/components/schemas/TransactionResponse"
+                                    },
+                                    "type": "array",
+                                    "title": "Items"
+                              },
+                              "total": {
+                                    "type": "integer",
+                                    "title": "Total"
+                              },
+                              "page": {
+                                    "type": "integer",
+                                    "title": "Page"
+                              },
+                              "size": {
+                                    "type": "integer",
+                                    "title": "Size"
+                              },
+                              "total_pages": {
+                                    "type": "integer",
+                                    "title": "Total Pages"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "items",
+                              "total",
+                              "page",
+                              "size",
+                              "total_pages"
+                        ],
+                        "title": "PaginatedResponse[TransactionResponse]"
+                  },
+                  "PaginatedResponse_UserResponse_": {
+                        "properties": {
+                              "items": {
+                                    "items": {
+                                          "$ref": "#/components/schemas/UserResponse"
+                                    },
+                                    "type": "array",
+                                    "title": "Items"
+                              },
+                              "total": {
+                                    "type": "integer",
+                                    "title": "Total"
+                              },
+                              "page": {
+                                    "type": "integer",
+                                    "title": "Page"
+                              },
+                              "size": {
+                                    "type": "integer",
+                                    "title": "Size"
+                              },
+                              "total_pages": {
+                                    "type": "integer",
+                                    "title": "Total Pages"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "items",
+                              "total",
+                              "page",
+                              "size",
+                              "total_pages"
+                        ],
+                        "title": "PaginatedResponse[UserResponse]"
+                  },
+                  "RefreshTokenRequest": {
+                        "properties": {
+                              "refresh_token": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "title": "Refresh Token"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "refresh_token"
+                        ],
+                        "title": "RefreshTokenRequest"
+                  },
                   "RetraitCreate": {
                         "properties": {
                               "montant": {
@@ -1458,18 +2220,6 @@
                               "id_compte"
                         ],
                         "title": "RetraitCreate"
-                  },
-                  "RoleCreate": {
-                        "properties": {
-                              "name": {
-                                    "$ref": "#/components/schemas/RoleName"
-                              }
-                        },
-                        "type": "object",
-                        "required": [
-                              "name"
-                        ],
-                        "title": "RoleCreate"
                   },
                   "RoleName": {
                         "type": "string",
@@ -1512,6 +2262,29 @@
                               "BLOQUE"
                         ],
                         "title": "StatutCompte"
+                  },
+                  "Token": {
+                        "properties": {
+                              "access_token": {
+                                    "type": "string",
+                                    "title": "Access Token"
+                              },
+                              "refresh_token": {
+                                    "type": "string",
+                                    "title": "Refresh Token"
+                              },
+                              "token_type": {
+                                    "type": "string",
+                                    "title": "Token Type",
+                                    "default": "bearer"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "access_token",
+                              "refresh_token"
+                        ],
+                        "title": "Token"
                   },
                   "TransactionResponse": {
                         "properties": {
@@ -1574,10 +2347,14 @@
                         "properties": {
                               "first_name": {
                                     "type": "string",
+                                    "maxLength": 100,
+                                    "minLength": 1,
                                     "title": "First Name"
                               },
                               "last_name": {
                                     "type": "string",
+                                    "maxLength": 100,
+                                    "minLength": 1,
                                     "title": "Last Name"
                               },
                               "email": {
@@ -1586,16 +2363,9 @@
                                     "title": "Email"
                               },
                               "password": {
-                                    "anyOf": [
-                                          {
-                                                "type": "string",
-                                                "maxLength": 128,
-                                                "minLength": 8
-                                          },
-                                          {
-                                                "type": "null"
-                                          }
-                                    ],
+                                    "type": "string",
+                                    "maxLength": 72,
+                                    "minLength": 8,
                                     "title": "Password"
                               }
                         },
@@ -1608,14 +2378,38 @@
                         ],
                         "title": "UserCreate"
                   },
+                  "UserLogin": {
+                        "properties": {
+                              "email": {
+                                    "type": "string",
+                                    "format": "email",
+                                    "title": "Email"
+                              },
+                              "password": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "title": "Password"
+                              }
+                        },
+                        "type": "object",
+                        "required": [
+                              "email",
+                              "password"
+                        ],
+                        "title": "UserLogin"
+                  },
                   "UserResponse": {
                         "properties": {
                               "first_name": {
                                     "type": "string",
+                                    "maxLength": 100,
+                                    "minLength": 1,
                                     "title": "First Name"
                               },
                               "last_name": {
                                     "type": "string",
+                                    "maxLength": 100,
+                                    "minLength": 1,
                                     "title": "Last Name"
                               },
                               "email": {
@@ -1650,7 +2444,9 @@
                               "first_name": {
                                     "anyOf": [
                                           {
-                                                "type": "string"
+                                                "type": "string",
+                                                "maxLength": 100,
+                                                "minLength": 1
                                           },
                                           {
                                                 "type": "null"
@@ -1661,7 +2457,9 @@
                               "last_name": {
                                     "anyOf": [
                                           {
-                                                "type": "string"
+                                                "type": "string",
+                                                "maxLength": 100,
+                                                "minLength": 1
                                           },
                                           {
                                                 "type": "null"
@@ -1680,17 +2478,6 @@
                                           }
                                     ],
                                     "title": "Email"
-                              },
-                              "status": {
-                                    "anyOf": [
-                                          {
-                                                "$ref": "#/components/schemas/StatusUser"
-                                          },
-                                          {
-                                                "type": "null"
-                                          }
-                                    ],
-                                    "default": "ACTIF"
                               }
                         },
                         "type": "object",
@@ -1778,6 +2565,12 @@
                               "id_compte_destination"
                         ],
                         "title": "VirementCreate"
+                  }
+            },
+            "securitySchemes": {
+                  "JWTBearer": {
+                        "type": "http",
+                        "scheme": "bearer"
                   }
             }
       }
