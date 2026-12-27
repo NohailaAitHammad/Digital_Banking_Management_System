@@ -1,19 +1,45 @@
-from fastapi import APIRouter, Depends
-from app.auth.auth_dependencies import get_current_user
-from app.modules.assistant.dependencies import get_assistant_service
-from app.modules.assistant.schemas import AssistantResponse, AssistantRequest
-from app.modules.assistant.service import AssistantService
+from fastapi import APIRouter, Depends, status
+
+from app.auth.auth_dependencies import require_roles
+from app.modules.roles.models import RoleName
+
+from .dependencies import get_assistant_service
+from .schemas import AssistantRequest, AssistantResponse
+from .service import AssistantService
 
 router = APIRouter(
       prefix="/assistant",
-      tags=['assistant'],
-      dependencies=[Depends(get_current_user)]
+      tags=["assistant"],
+      dependencies=[
+            Depends(
+                  require_roles(
+                  RoleName.CLIENT,
+                  RoleName.GESTIONNAIRE,
+                  RoleName.ADMIN,
+                  )
+            )
+      ],
 )
 
-@router.post("/ask", status_code=200)
-def ask_question_assistant(question : AssistantRequest, service : AssistantService = Depends(get_assistant_service)) -> AssistantResponse :
-      return service.ask_question_without_strem(question=question)
+@router.post(
+      "/ask",
+      status_code=status.HTTP_200_OK,
+      response_model=AssistantResponse,
+)
+def ask_question(
+      question: AssistantRequest,
+      service: AssistantService = Depends(get_assistant_service),
+) -> AssistantResponse:
+      return service.ask_question_without_stream(question=question)
 
-@router.post("/ask/stream", status_code=200)
-def ask_question_assistant(question : AssistantRequest, service : AssistantService = Depends(get_assistant_service)) -> AssistantResponse :
+
+@router.post(
+      "/ask/stream",
+      status_code=status.HTTP_200_OK,
+      response_model=AssistantResponse,
+)
+def ask_question_stream(
+      question: AssistantRequest,
+      service: AssistantService = Depends(get_assistant_service),
+) -> AssistantResponse:
       return service.ask_question_with_stream(question=question)

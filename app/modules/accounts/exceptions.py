@@ -32,6 +32,6 @@ class CompteOwnerNotAuthorizedException(AppException):
 
       def __init__(self):
             super().__init__(
-                  message="The account owner is not authorized.",
+                  message="You can only access your own accounts.",
                   status_code=403,
             )

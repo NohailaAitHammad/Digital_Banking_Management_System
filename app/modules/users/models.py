@@ -3,7 +3,6 @@ import enum
 from typing import Optional
 from app.core.database import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-# from app.modules.roles.models import Role
 from sqlalchemy import ForeignKey
 class StatusUser(enum.Enum):
 

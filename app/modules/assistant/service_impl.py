@@ -39,13 +39,13 @@ class AssistantServiceImpl(AssistantService):
             )
 
             client = self.get_openrouter_client(
-                  api_key=settings.openroute_api_key,
-                  base_url=settings.openroute_base_url
+                  api_key=settings.OPENROUTER_API_KEY,
+                  base_url=settings.OPENROUTER_BASE_URL
             )
 
             response = self.get_answer_with_stream(
                   client=client,
-                  model=settings.openroute_model,
+                  model=settings.OPENROUTER_MODEL,
                   conversation=conversation
             )
 
@@ -55,7 +55,7 @@ class AssistantServiceImpl(AssistantService):
 
             return AssistantMapper.to_answer(answer=validated_response)
 
-      def ask_question_without_strem(self, question : AssistantRequest):
+      def ask_question_without_stream(self, question : AssistantRequest):
             validated_question = self.validate_question(
                               question=question.question
                         )
@@ -66,13 +66,13 @@ class AssistantServiceImpl(AssistantService):
             )
 
             client = self.get_openrouter_client(
-                  api_key=settings.openroute_api_key,
-                  base_url=settings.openroute_base_url
+                  api_key=settings.OPENROUTER_API_KEY,
+                  base_url=settings.OPENROUTER_BASE_URL
             )
 
             response = self.get_answer(
                   client=client,
-                  model=settings.openroute_model,
+                  model=settings.OPENROUTER_MODEL,
                   conversation=conversation
             )
 
@@ -111,6 +111,8 @@ class AssistantServiceImpl(AssistantService):
             ]
 
       def get_openrouter_client(self, api_key, base_url) -> OpenAI:
+            if not api_key:
+                  raise AssistantProviderException()
 
             return OpenAI(
                   api_key=api_key,
@@ -124,9 +126,9 @@ class AssistantServiceImpl(AssistantService):
                   response = client.chat.completions.create(
                   model=model,
                   messages=conversation,
-                  temperature=settings.temperature,
-                  top_p=settings.top_p,
-                  max_tokens=settings.max_token,
+                  temperature=settings.LLM_TEMPERATURE,
+                  top_p=settings.LLM_TOP_P,
+                  max_tokens=settings.LLM_MAX_TOKENS,
                   )
 
                   if not response.choices:
@@ -168,9 +170,9 @@ class AssistantServiceImpl(AssistantService):
                   stream = client.chat.completions.create(
                         model=model,
                         messages=conversation,
-                        temperature=settings.temperature,
-                        top_p=settings.top_p,
-                        max_tokens=settings.max_token,
+                        temperature=settings.LLM_TEMPERATURE,
+                        top_p=settings.LLM_TOP_P,
+                        max_tokens=settings.LLM_MAX_TOKENS,
                         stream=True
                   )
 
@@ -195,3 +197,4 @@ class AssistantServiceImpl(AssistantService):
 
             except OpenAIError as error:
                   raise AssistantProviderException() from error
+
