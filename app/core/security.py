@@ -1,8 +1,18 @@
 from pwdlib import PasswordHash
-password_hash = PasswordHash.recommended()
+from pwdlib.hashers.bcrypt import BcryptHasher
 
-def hash_password(password : str) -> str:
-      return password_hash.hash(password)
+_password_hash = PasswordHash((BcryptHasher()))
+
+def hash_password(password: str) -> str:
+
+      return _password_hash.hash(password)
 
 def verifiy_password(plain_password : str, hashed_password:str) -> bool:
-      return password_hash.verify(plain_password, hashed_password)
+
+      if not plain_password or not hashed_password:
+            return False
+      try:
+            return _password_hash.verify(plain_password, hashed_password)
+      except Exception:
+            return False
+

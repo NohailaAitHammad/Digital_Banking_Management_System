@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from app.core.config import settings
 from app.core.logger import get_logger
-from app.core.security import hash_password, verify_password
+from app.core.security import hash_password, verifiy_password
 from app.modules.roles.models import RoleName
 from app.modules.roles.service import RoleService
 from app.modules.users.exceptions import (
@@ -81,7 +81,7 @@ class AuthServiceImpl(AuthService):
       def login(self, form_data: UserLogin) -> Token:
             user = self.repository.get_by_email(form_data.email)
 
-            if user is None or not verify_password(form_data.password, user.password):
+            if user is None or not verifiy_password(form_data.password, user.password):
                   raise InvalidCredentialsException()
 
             if user.status != StatusUser.ACTIF:

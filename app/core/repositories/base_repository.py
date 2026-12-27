@@ -17,6 +17,7 @@ class BaseRepository(Generic[T]):
             return self.session.scalar(statement)
 
       def get_all(self, pagination : PaginationParams | None  = None):
+            
             statement = select(self.model)
             if pagination : 
                   statement =(
